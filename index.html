@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxford 3000 & 5000 Mastery - Kiểm Tra & Tra Cứu Từ Vựng Tiếng Anh</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        tealsoft: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'slide-up': 'slideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- ==================== HEADER & NAVIGATION TABS ==================== -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="h-16 flex items-center justify-between gap-3">
+                <!-- Logo & Live Corpus Counter -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="app.switchTab('test')">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-tealsoft-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                        <i class="bi bi-journal-check text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-heading font-bold text-lg tracking-tight text-slate-900">Oxford<span class="text-brand-600">Mastery</span></span>
+                            <span id="liveCorpusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span id="corpusCountText">Kho từ Oxford: 3,000+ từ (A1–C1)</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/60">
+                    <button id="navTab-test" onclick="app.switchTab('test')" class="nav-tab-btn active px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-brand-600 shadow-sm">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <span>Kiểm Tra</span>
+                    </button>
+                    <button id="navTab-dictionary" onclick="app.switchTab('dictionary')" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="bi bi-book-half"></i>
+                        <span>Từ Điển Oxford</span>
+                    </button>
+                    <button id="navTab-stats" onclick="app.switchTab('stats')" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        <span class="hidden xs:inline sm:inline">Thống Kê</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
+
+        <!-- ================================================================
+             TAB 1: KIỂM TRA TRÌNH ĐỘ & LUYỆN TẬP (TEST TAB)
+             ================================================================ -->
+        <div id="tabContent-test" class="flex-1 flex flex-col justify-center">
+            
+            <!-- 1A. MÀN HÌNH CHỌN CHẾ ĐỘ KIỂM TRA -->
+            <section id="homeScreen" class="animate-slide-up space-y-7">
+                <div class="text-center max-w-2xl mx-auto space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-semibold">
+                        <i class="bi bi-cloud-check-fill"></i> Tích hợp Từ điển Trực tuyến & Kho Oxford 3000/5000
+                    </div>
+                    <h1 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Kiểm tra trí nhớ từ vựng <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-tealsoft-600">Chuẩn Oxford CEFR</span>
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Hệ thống tự động tra cứu đa nghĩa tiếng Việt, phiên âm IPA, âm thanh bản xứ và chấm điểm ngữ nghĩa thông minh 3 lớp.
+                    </p>
+                </div>
+
+                <!-- 3 Thẻ Thống kê nhanh -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Trình độ CEFR cao nhất</p>
+                            <p id="statBestLevel" class="font-heading font-bold text-base sm:text-lg text-slate-900">Chưa đánh giá</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl shrink-0">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Từ vựng đã chinh phục</p>
+                            <p id="statMasteredCount" class="font-heading font-bold text-base sm:text-lg text-slate-900">0 từ</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">Từ hay sai cần ôn</p>
+                                <p id="statWrongCount" class="font-heading font-bold text-base sm:text-lg text-slate-900">0 từ</p>
+                            </div>
+                        </div>
+                        <button id="btnQuickReviewWrong" onclick="app.startReviewWrongFromStorage()" class="hidden px-3 py-1.5 text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg transition shrink-0">
+                            Ôn ngay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hai thẻ chế độ kiểm tra chính -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Mode 1: Adaptive CEFR Placement Test -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-brand-100 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl shadow-sm">
+                                    <i class="bi bi-cpu-fill"></i>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">Adaptive AI Test</span>
+                            </div>
+                            <div>
+                                <h2 class="font-heading text-xl font-bold text-slate-900">Đánh giá trình độ chuẩn Oxford (Adaptive)</h2>
+                                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Bài kiểm tra thích ứng thông minh: Bắt đầu từ bậc <strong>B1</strong>, tự động nâng độ khó lên <strong>B2 → C1</strong> khi bạn trả lời đúng hoặc hạ xuống <strong>A2 → A1</strong> nếu sai để đo chính xác bậc CEFR và quy mô vốn từ của bạn.
+                                </p>
+                            </div>
+
+                            <div class="pt-1">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Độ dài bài đánh giá:</label>
+                                <div class="grid grid-cols-2 gap-2.5" id="adaptiveCountSelector">
+                                    <button type="button" data-acount="20" class="acount-btn active py-2 px-3 rounded-xl text-xs font-semibold border transition">
+                                        20 câu (Tiêu chuẩn ~3 phút)
+                                    </button>
+                                    <button type="button" data-acount="30" class="acount-btn py-2 px-3 rounded-xl text-xs font-semibold border transition">
+                                        30 câu (Chuyên sâu ~5 phút)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 mt-5 border-t border-slate-100">
+                            <button onclick="app.startAdaptiveTest()" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+                                <span>Bắt đầu kiểm tra năng lực</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Luyện tập tùy chỉnh theo cấp độ -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-tealsoft-600 text-white flex items-center justify-center text-2xl shadow-sm">
+                                    <i class="bi bi-sliders2"></i>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-tealsoft-50 text-tealsoft-600 text-xs font-bold">Tùy chỉnh kho từ</span>
+                            </div>
+                            <div>
+                                <h2 class="font-heading text-xl font-bold text-slate-900">Luyện tập theo cấp độ Oxford</h2>
+                                <p class="text-sm text-slate-600 mt-1">
+                                    Chọn bậc từ vựng cụ thể trong kho hơn 3,000 từ Oxford hoặc luyện tập chế độ vô tận.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Cấp độ CEFR:</label>
+                                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="levelSelector">
+                                        <button type="button" data-level="ALL" class="level-btn active py-1.5 px-2 rounded-lg text-xs font-semibold border transition">Tất cả</button>
+                                        <button type="button" data-level="A1" class="level-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition">A1</button>
+                                        <button type="button" data-level="A2" class="level-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition">A2</button>
+                                        <button type="button" data-level="B1" class="level-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition">B1</button>
+                                        <button type="button" data-level="B2" class="level-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition">B2</button>
+                                        <button type="button" data-level="C1" class="level-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition">C1</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Số lượng câu hỏi:</label>
+                                    <div class="grid grid-cols-5 gap-1.5" id="countSelector">
+                                        <button type="button" data-count="10" class="count-btn active py-1.5 px-1.5 rounded-lg text-xs font-semibold border transition">10</button>
+                                        <button type="button" data-count="20" class="count-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold border transition">20</button>
+                                        <button type="button" data-count="30" class="count-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold border transition">30</button>
+                                        <button type="button" data-count="50" class="count-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold border transition">50</button>
+                                        <button type="button" data-count="0" class="count-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold border transition">Vô tận</button>
+                                    </div>
+                                </div>
+
+                                <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkOnlyUnmastered" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                                    <span class="text-xs font-medium text-slate-700">Chỉ luyện từ chưa thuộc / từ hay sai</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-5 mt-4 border-t border-slate-100">
+                            <button onclick="app.startCustomPractice()" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+                                <span>Bắt đầu luyện tập</span>
+                                <i class="bi bi-play-fill text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1B. MÀN HÌNH ĐANG TẢI DỮ LIỆU TỪ ĐIỂN (PREFETCH SPINNER) -->
+            <section id="loadingScreen" class="hidden max-w-md mx-auto text-center py-16 space-y-4 animate-fade-in">
+                <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto shadow-sm">
+                    <i class="bi bi-arrow-repeat text-3xl animate-spin"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Đang kết nối Từ điển Oxford Trực tuyến...</h3>
+                    <p id="loadingSubtext" class="text-xs text-slate-500">Đang tải phiên âm IPA, nghĩa tiếng Việt và câu ví dụ chuẩn</p>
+                </div>
+            </section>
+
+            <!-- 1C. MÀN HÌNH LÀM BÀI KIỂM TRA (QUIZ CARD) -->
+            <section id="quizScreen" class="hidden max-w-2xl w-full mx-auto space-y-4 animate-fade-in">
+                <!-- Thanh trạng thái bài thi -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between text-sm flex-wrap gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-semibold text-xs">Adaptive CEFR Test</span>
+                            <span id="questionCounter" class="font-bold text-slate-800">Câu 1/20</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex items-center gap-1 text-amber-600 font-semibold text-xs bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-100" title="Chuỗi đúng liên tiếp">
+                                <i class="bi bi-fire"></i>
+                                <span id="streakCounter">0</span>
+                            </div>
+                            <button id="btnEndInfiniteEarly" onclick="app.finishQuizEarly()" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                Kết thúc & Xem điểm
+                            </button>
+                            <button onclick="app.confirmQuitQuiz()" class="w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition" title="Thoát bài">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-brand-500 to-tealsoft-500 rounded-full transition-all duration-500 ease-out" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Thẻ Câu Hỏi Từ Vựng -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2">
+                            <span id="wordLevelBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wide border bg-sky-50 text-sky-700 border-sky-200">
+                                Oxford B1
+                            </span>
+                            <span id="wordSourceTag" class="text-[11px] font-medium text-slate-400 hidden sm:inline">
+                                • Oxford 3000/5000
+                            </span>
+                        </div>
+                        <!-- Chọn giọng đọc Anh / Mỹ -->
+                        <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-semibold">
+                            <button type="button" id="accentUS" onclick="app.setVoiceAccent('en-US')" class="px-2 py-1 rounded-md bg-white text-slate-800 shadow-sm transition">US</button>
+                            <button type="button" id="accentUK" onclick="app.setVoiceAccent('en-GB')" class="px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">UK</button>
+                        </div>
+                    </div>
+
+                    <!-- Từ tiếng Anh + IPA + Nút Loa -->
+                    <div class="text-center space-y-2.5 my-3">
+                        <div class="inline-flex items-center justify-center gap-3 flex-wrap">
+                            <h2 id="targetWord" class="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+                                accomplish
+                            </h2>
+                            <button onclick="app.speakCurrentWord()" class="w-11 h-11 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition active:scale-95 shadow-sm" title="Nghe phát âm (Ctrl + Space)">
+                                <i class="bi bi-volume-up-fill text-xl"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-2.5 text-slate-500 text-sm sm:text-base min-h-[28px]">
+                            <span id="wordPos" class="italic font-serif font-semibold text-brand-600 bg-brand-50/80 px-2.5 py-0.5 rounded-md text-xs sm:text-sm">verb</span>
+                            <span id="wordPhonetic" class="font-mono text-slate-600">/əˈkʌmplɪʃ/</span>
+                        </div>
+                    </div>
+
+                    <!-- Gợi ý câu ví dụ & Định nghĩa tiếng Anh (Alt + H) -->
+                    <div class="mt-5 flex flex-col items-center">
+                        <button id="toggleHintBtn" onclick="app.toggleExampleHint()" class="text-xs font-medium text-slate-500 hover:text-brand-600 flex items-center gap-1.5 py-1.5 px-3 rounded-lg hover:bg-slate-50 transition">
+                            <i class="bi bi-lightbulb"></i>
+                            <span id="toggleHintText">Gợi ý ví dụ & ngữ cảnh (Alt + H)</span>
+                        </button>
+                        <div id="exampleHintBox" class="hidden mt-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-left max-w-lg w-full space-y-1.5 animate-fade-in">
+                            <p id="wordEnDefText" class="text-xs text-slate-600"><span class="font-semibold text-slate-700">Định nghĩa Anh-Anh:</span> ...</p>
+                            <p id="wordExampleText" class="text-sm text-slate-800 italic">...</p>
+                        </div>
+                    </div>
+
+                    <!-- Ô nhập nghĩa tiếng Việt -->
+                    <div class="mt-6 space-y-4">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="answerInput" 
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Nhập nghĩa tiếng Việt của bạn..." 
+                                class="w-full px-5 py-4 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none text-base sm:text-lg font-medium text-slate-900 placeholder:text-slate-400 transition"
+                            >
+                            <span class="hidden sm:inline-block absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
+                                Enter ↵
+                            </span>
+                        </div>
+
+                        <!-- Đang kiểm tra ngữ nghĩa bằng AI/API (hiện thoáng qua nếu cần dịch ngược) -->
+                        <div id="checkingIndicator" class="hidden text-center text-xs font-medium text-brand-600 py-1 animate-pulse">
+                            <i class="bi bi-sparkles"></i> Đang đối chiếu từ đồng nghĩa trực tuyến...
+                        </div>
+
+                        <!-- Hộp Phản hồi Chi tiết sau khi trả lời -->
+                        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-fade-in">
+                            <div class="flex items-start gap-3.5">
+                                <div id="feedbackIcon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5">
+                                    <i class="bi bi-check-lg"></i>
+                                </div>
+                                <div class="flex-1 space-y-2 min-w-0">
+                                    <div class="flex items-center justify-between flex-wrap gap-2">
+                                        <h4 id="feedbackTitle" class="font-heading font-bold text-base">Chính xác!</h4>
+                                        <span id="feedbackMatchTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-md"></span>
+                                    </div>
+                                    
+                                    <!-- Nghĩa chính & Các nghĩa đồng nghĩa theo từ loại -->
+                                    <div class="text-sm text-slate-800 space-y-1.5">
+                                        <p>
+                                            <span class="font-semibold text-slate-900">Nghĩa phổ biến:</span> 
+                                            <span id="feedbackPrimaryMeaning" class="font-bold text-brand-700"></span>
+                                        </p>
+                                        <div id="feedbackAllMeanings" class="text-xs text-slate-600 bg-white/70 p-2.5 rounded-xl border border-black/5 space-y-1">
+                                            <!-- Render danh sách từ đồng nghĩa theo từ loại -->
+                                        </div>
+                                    </div>
+
+                                    <p id="feedbackExample" class="text-xs text-slate-600 italic pt-1"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nút bấm hành động -->
+                        <div id="actionButtonsDefault" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <button type="button" onclick="app.skipQuestion()" class="sm:col-span-1 py-3.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold text-sm transition flex items-center justify-center gap-1.5">
+                                <i class="bi bi-eye"></i>
+                                <span>Bỏ qua / Xem nghĩa</span>
+                            </button>
+                            <button type="button" id="btnSubmitAnswer" onclick="app.submitAnswer()" class="sm:col-span-2 py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+                                <span>Kiểm tra đáp án</span>
+                                <i class="bi bi-check2-circle text-base"></i>
+                            </button>
+                        </div>
+
+                        <div id="actionButtonsNext" class="hidden pt-1">
+                            <button type="button" onclick="app.nextQuestion()" class="w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <span id="nextBtnLabel">Câu tiếp theo (Enter)</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1D. MÀN HÌNH BÁO CÁO KẾT QUẢ CHI TIẾT (END REPORT) -->
+            <section id="resultScreen" class="hidden space-y-6 animate-slide-up">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center relative overflow-hidden">
+                    <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-brand-500 via-tealsoft-500 to-emerald-500"></div>
+                    
+                    <div class="max-w-2xl mx-auto space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider">
+                            Báo Cáo Đánh Giá Năng Lực Oxford
+                        </span>
+                        
+                        <div class="space-y-1">
+                            <p id="resultSubtitle" class="text-sm text-slate-500">Trình độ CEFR ước tính của bạn:</p>
+                            <h2 id="evaluatedLevelTitle" class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
+                                B1 - Trung cấp (Intermediate)
+                            </h2>
+                        </div>
+
+                        <p id="evaluatedLevelDesc" class="text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+                            ...
+                        </p>
+
+                        <!-- 4 Chỉ số thống kê kết quả -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+                            <div class="p-3.5 rounded-2xl bg-brand-50/70 border border-brand-100">
+                                <p class="text-xs text-brand-700 font-medium">Vốn từ ước tính</p>
+                                <p id="resEstVocab" class="font-heading font-extrabold text-lg sm:text-xl text-brand-700 mt-0.5">~2,150 từ</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <p class="text-xs text-slate-500 font-medium">Độ chính xác</p>
+                                <p id="resAccuracy" class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">80%</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                                <p class="text-xs text-emerald-700 font-medium">Số câu đúng</p>
+                                <p id="resCorrectCount" class="font-heading font-extrabold text-lg sm:text-xl text-emerald-700 mt-0.5">16/20</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+                                <p class="text-xs text-amber-700 font-medium">Thời gian làm</p>
+                                <p id="resTimeTaken" class="font-heading font-extrabold text-lg sm:text-xl text-amber-700 mt-0.5">02:15</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ tỷ lệ đúng theo bậc A1 - C1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                        <i class="bi bi-bar-chart-fill text-brand-600"></i>
+                        <span>Phân tích kết quả theo từng bậc Oxford CEFR</span>
+                    </h3>
+                    <div id="levelBreakdownBars" class="space-y-3.5"></div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="btnReviewMistakes" onclick="app.retryWrongWords()" class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="bi bi-arrow-repeat text-base"></i>
+                        <span id="btnReviewMistakesText">Ôn lại ngay các từ làm sai</span>
+                    </button>
+                    <button onclick="app.goHome()" class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Làm bài kiểm tra mới</span>
+                    </button>
+                </div>
+
+                <!-- Bảng chi tiết các từ đã thi -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">Chi tiết từng từ vựng đã kiểm tra</h3>
+                        <span class="text-xs text-slate-500">Nhấn vào biểu tượng loa để nghe lại phát âm</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3.5 px-4 font-semibold">Từ vựng</th>
+                                    <th class="py-3.5 px-3 font-semibold text-center">Bậc</th>
+                                    <th class="py-3.5 px-4 font-semibold">Bạn đã nhập</th>
+                                    <th class="py-3.5 px-4 font-semibold">Nghĩa từ điển Oxford</th>
+                                    <th class="py-3.5 px-4 font-semibold text-center">Kết quả</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================
+             TAB 2: TỪ ĐIỂN OXFORD 3000 & 5000 (WORD EXPLORER)
+             ================================================================ -->
+        <div id="tabContent-dictionary" class="hidden space-y-6 animate-fade-in">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Từ Điển Oxford 3000™ & 5000™</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tra cứu trực tiếp hơn 3,000 từ vựng chuẩn CEFR kèm nghĩa tiếng Việt, IPA và phát âm bản xứ.</p>
+                    </div>
+                    <div id="dictTotalFilteredBadge" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 font-bold text-xs self-start sm:self-center">
+                        Hiển thị: 3,000+ từ
+                    </div>
+                </div>
+
+                <!-- Thanh tìm kiếm & Bộ lọc -->
+                <div class="space-y-3">
+                    <div class="relative">
+                        <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input 
+                            type="text" 
+                            id="dictSearchInput" 
+                            oninput="app.handleDictFilterChange()"
+                            placeholder="Tìm kiếm từ tiếng Anh (ví dụ: accomplish, ubiquitous...) hoặc nghĩa tiếng Việt đã lưu..." 
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none text-sm bg-slate-50/50 focus:bg-white transition"
+                        >
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <!-- Lọc theo cấp độ CEFR -->
+                        <div class="flex flex-wrap items-center gap-1.5" id="dictLevelPills">
+                            <button type="button" data-dlevel="ALL" class="dict-lvl-pill active px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Tất cả</button>
+                            <button type="button" data-dlevel="A1" class="dict-lvl-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">A1</button>
+                            <button type="button" data-dlevel="A2" class="dict-lvl-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">A2</button>
+                            <button type="button" data-dlevel="B1" class="dict-lvl-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">B1</button>
+                            <button type="button" data-dlevel="B2" class="dict-lvl-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">B2</button>
+                            <button type="button" data-dlevel="C1" class="dict-lvl-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">C1</button>
+                        </div>
+
+                        <!-- Lọc theo trạng thái học -->
+                        <select id="dictStatusFilter" onchange="app.handleDictFilterChange()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white outline-none">
+                            <option value="ALL">Trạng thái: Tất cả từ</option>
+                            <option value="MASTERED">Đã thuộc</option>
+                            <option value="WRONG">Hay làm sai</option>
+                            <option value="UNLEARNED">Chưa học</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách thẻ từ vựng có phân trang -->
+            <div id="dictGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Phân trang (Pagination) -->
+            <div id="dictPagination" class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <button id="btnDictPrev" onclick="app.changeDictPage(-1)" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition flex items-center gap-1">
+                    <i class="bi bi-chevron-left"></i> Trang trước
+                </button>
+                <span id="dictPageInfo" class="text-xs font-semibold text-slate-600">Trang 1 / 100</span>
+                <button id="btnDictNext" onclick="app.changeDictPage(1)" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition flex items-center gap-1">
+                    Trang sau <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             TAB 3: THỐNG KÊ & TIẾN ĐỘ HỌC TẬP (PROGRESS TAB)
+             ================================================================ -->
+        <div id="tabContent-stats" class="hidden space-y-6 animate-fade-in">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Tiến Độ Chinh Phục Oxford 3000 & 5000</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dữ liệu học tập và bộ nhớ đệm từ điển được lưu tự động trên trình duyệt của bạn.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="app.exportProgressData()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition flex items-center gap-1.5">
+                            <i class="bi bi-download"></i> Xuất dữ liệu
+                        </button>
+                        <button onclick="app.confirmResetStats()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 text-xs font-semibold text-rose-600 transition flex items-center gap-1.5">
+                            <i class="bi bi-trash3"></i> Đặt lại
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ từng cấp độ A1 - C1 -->
+                <div id="statsMasteryBars" class="space-y-4">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Danh sách từ vựng hay làm sai -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <i class="bi bi-exclamation-diamond-fill text-rose-500"></i>
+                            <span>Danh sách từ vựng hay nhầm lẫn (<span id="statsWrongTotal">0</span> từ)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Hệ thống tự động ghi nhận những từ bạn trả lời sai hoặc bỏ qua để ưu tiên ôn tập.</p>
+                    </div>
+                    <button id="btnStatsReviewWrong" onclick="app.startReviewWrongFromStorage()" class="hidden py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <i class="bi bi-play-fill"></i> Ôn tập ngay các từ yếu
+                    </button>
+                </div>
+
+                <div id="statsWrongWordsList" class="flex flex-wrap gap-2 pt-2">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-8">
+        <p>Tuyết Xing gái Cướp công AI <strong>The Oxford 3000™ & 5000™ (CEFR A1–C1)</strong> • Tích hợp API Từ điển Trực tuyến.</p>
+    </footer>
+
+    <!-- ==================== MODAL CHI TIẾT TỪ VỰNG (DICTIONARY DETAIL) ==================== -->
+    <div id="wordDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 relative">
+            <button onclick="app.closeWordDetailModal()" class="absolute right-5 top-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="space-y-2 pr-8">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <span id="modalDetailLevel" class="px-2.5 py-0.5 rounded-full text-xs font-bold border">B2</span>
+                    <span id="modalDetailPos" class="text-xs italic font-serif font-semibold text-brand-600">verb</span>
+                    <span id="modalDetailStatus" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">Chưa học</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <h3 id="modalDetailWord" class="font-heading text-3xl font-extrabold text-slate-900">ubiquitous</h3>
+                    <button id="modalDetailSpeakBtn" class="w-10 h-10 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition">
+                        <i class="bi bi-volume-up-fill text-lg"></i>
+                    </button>
+                </div>
+                <p id="modalDetailPhonetic" class="font-mono text-sm text-slate-500">/juːˈbɪkwɪtəs/</p>
+            </div>
+
+            <div id="modalDetailBody" class="space-y-3 border-t border-slate-100 pt-4 max-h-[50vh] overflow-y-auto">
+                <!-- Render nghĩa tiếng Việt, từ đồng nghĩa theo loại từ, định nghĩa Anh và ví dụ -->
+            </div>
+
+            <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                <button onclick="app.closeWordDetailModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    Đóng
+                </button>
+                <button id="modalDetailPracticeBtn" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                    <i class="bi bi-lightning-charge-fill"></i> Luyện kiểm tra từ này
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN (THAY THẾ CONFIRM) ==================== -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mx-auto">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <div class="space-y-1">
+                <h4 id="confirmModalTitle" class="font-heading font-bold text-lg text-slate-900">Xác nhận</h4>
+                <p id="confirmModalMessage" class="text-sm text-slate-600">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="app.closeConfirmModal()" class="py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Hủy bỏ
+                </button>
+                <button id="confirmModalActionBtn" class="py-2.5 px-4 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 transition">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-slide-up">
+        <i class="bi bi-info-circle text-tealsoft-400"></i>
+        <span id="toastMessage">Thông báo</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: OXFORD 3000/5000 CORPUS + LIVE API ENGINE ==================== -->
+    <script>
+        /**
+         * 1. KHO TỪ VỰNG CHUẨN OXFORD 3000 & 5000 (HƠN 3,000 TỪ PHÂN CẤP A1 - C1)
+         * Được nén dạng chuỗi từ cách nhau bởi dấu cách để tối ưu dung lượng tải trang tức thì.
+         */
+        const OXFORD_CORPUS = {
+            A1: "about above across act action activity actor actress add address adult advice afraid after afternoon again age ago agree air airport all also always amazing and angry animal another answer any anyone anything apartment apple April area arm around arrive art article artist as ask at August aunt autumn away baby back bad bag ball banana band bank bath bathroom be beach beautiful because become bed bedroom beer before begin beginning behind believe below best better between bicycle big bike bill bird birthday black blog blonde blue boat body book boot bored boring born both bottle box boy boyfriend break breakfast bring brother brown build building bus business busy but butter buy by cafe cake call camera can cannot capital car card career careful carry cat catch CD cent center century chair change chart cheap check cheese chicken child chocolate choose cinema city class classroom clean climb clock close clothes club coat coffee cold college color come common company compare complete computer concert conversation cook cooking cool correct cost could country course cousin cow cream create culture cup customer cut dad dance dancer dancing dangerous dark date daughter day dear December decide delicious describe description design desk detail dialogue dictionary die diet difference different difficult dinner dirty discuss dish do doctor dog dollar door down downstairs draw dress drink drive driver during DVD each ear early east easy eat egg eight eighteen eighty elephant eleven else email end enjoy enough euro even evening event ever every everybody everyone everything exam example excited exciting exercise expensive explain extra eye face fact fall false family famous fantastic far farm farmer fast fat father favorite February feel festival few fifteen fifth fifty fill film final find fine finish fire first fish five flat flight floor flower fly follow food foot football for forget form forty four fourteen fourth free Friday friend friendly from front fruit full fun funny future game garden geography get girl girlfriend give glass go good goodbye grandfather grandmother grandparent great green grey group grow guess guest guide guitar hair half hand happen happy hard hat hate have he head health healthy hear hello help her here hey hi high hill him his history hobby holiday home homework hope horse hospital hot hotel hour house how however hundred hungry husband I ice idea if imagine important improve in include including information interest interested interesting internet interview into introduce island it its jacket January jeans job join journey juice July June just keep key kilometer kind kitchen know land language large last late later laugh learn leave left leg lesson letter library lie life light like line lion list listen little live local long look lose lot love lunch machine magazine main make man many map March market married match May maybe me meal mean meaning meat meet meeting member menu message meter midnight mile milk million mind minute miss mistake model modern moment Monday money month more morning most mother mountain mouse mouth move movie much mum museum music must my name natural near need negative neighbor never new news newspaper next nice night nine nineteen ninety no nobody north nose not note nothing November now number nurse object October of off office often oh OK old on once one onion online only open opinion opposite or orange order other our out outside over own page paint painting pair paper paragraph parent park part partner party passport past pay pen pencil people pepper perfect period person personal phone photo photograph phrase piano picture piece pig pink place plan plane plant play player please point police policeman pool poor popular positive possible post potato pound practice prefer prepare present pretty price probably problem product program project purple put quarter question quick quickly quiet quite radio rain read reader reading ready real really reason red relax remember repeat report restaurant result return rice rich ride right river road room routine rule run sad salad salt same sandwich Saturday say school science scientist sea second section see sell send sentence September seven seventeen seventy share she sheep shirt shoe shop shopping short should show shower sick similar sing singer sister sit situation six sixteen sixty skill skirt sleep slow small snake snow so some somebody someone something sometimes son song soon sorry sound south space speak special spell spelling spend sport spring stand star start station stay still stop story street strong student study style subject success sugar summer sun Sunday supermarket sure sweater swim swimming table take talk tall taxi tea teach teacher team teenager telephone television tell ten tennis terrible test text than thank thanks that the theater their them then there they thing think third thirsty thirteen thirty this thousand three through Thursday ticket time tired to today together tomorrow tonight too tooth topic tourist town traffic train travel tree trip trousers true try T-shirt Tuesday turn twelve twenty twice two type umbrella uncle under understand university until up upstairs us use useful usually vacation vegetable very video village visit visitor wait wake walk wall want warm wash watch water way we wear weather Wednesday week weekend welcome well west what when where which white who why wife will win window wine winter with woman wonderful word work worker world would write writer writing wrong yeah year yellow yes yesterday you young your yourself",
+            
+            A2: "ability able abroad accept accident according achieve active actual actually advantage adventure advertise advertisement advertising affect after against airline alive allow almost alone along already alternative although among amount analyze analysis ancient ankle any anybody anymore anyway anywhere app appear appearance application apply architect architecture argue argument army arrange arrangement asleep assistant athlete attack attend attention attractive audience author available average avoid award awful back background badly bar baseball based basketball bean bear beat beef before behave behavior belong belt benefit best better between billion bin biology birth biscuit bit blank blood blow board boil bone book borrow boss bottom bowl brain bridge bright brilliant broken brush burn businessman button camp camping candidate cap captain careful carelessly carpet cartoon case cash castle catch cause celebrate celebrity century certain certainly chance character charity chat check chef chemistry chip choice choose church cigarette circle classical clear clearly clever climate close closed clothing cloud coast code colleague collect column comedy comfortable comment communicate communication community compete competition complain completely condition conference connect connected consider contain context continent continue control cook cooker copy corner correctly count couple cover crazy creative credit crime criminal cross crowd crowded cruel cry cultural currency current currently curtain custom cut daily danger dark data dead deal dear death decision deep definitely degree dentist department depend desert designer destroy detective develop device diary differently digital direct direction director disagree disappear disaster discover discovery discussion disease distance divorce document double download downstairs drama drawing dream drive driving drop drug dry earn earth easily education effect either electric electrical electricity electronic employ employee employer empty ending energy engine engineer enormous enter entertainment entrance envelope environment environmental equipment especially essay everyday everywhere evidence exact exactly examine excellent except exchange excitement exhibition expand expect experience experiment expert explanation express expression extreme extremely factory fail fair fall fan farm farming fashion fast fat fear feature feed female fiction field fight figure film final finally finger finish first firstly fish fishing fit fix flat flu fly flying focus following foreign forest fork formal fortunately forward free fresh fridge frog fun furniture further future gallery gap gas gate general generally generation generous gentle gentleman ghost giant gift glad global glove go goal goods government grass greet ground grow growth guess guest guide guilty habit hair hall hand handle happen happily happiness hard hardly hate head headache heart heat heavy height helpful hero hers herself hide high hill himself hire historic historical history hobby hockey hold hole hollow home honest hope horrible horror host hot hotel huge human humorous humor hungry hunt hurricane hurry hurt identity ignore illegal illness illustrate illustration image imaginary imagination immediate immediately impossible include including increase incredible independent individual industry informal injury insect inside instead instruction instructor instrument intelligent international introduction invent invention invitation invite involve item itself jam jazz jewelry joke journal journalist jump junior keen keep key keyboard kick kid kill king kiss knee knife knock knowledge lab lady lake lamp land landscape large largely last late lately laugh laughter law lawyer lazy lead leader learning least leather lecture lemon lend less level lifestyle lift light likely limit line link lip liquid list listener little lock look lorry lost loud loudly lovely low luck lucky luggage luxury machine mad magazine magic mail main mainly major majority male manage manager manner mark marry material mathematics matter maximum maybe mean meanwhile measurement media medical medicine memory mention metal method middle might mild mind mine mineral minimum mirror missing mobile modern monitor monkey mood moon mostly motorcycle mountain mouse multiply murder muscle musical musician mystery narrow national nature nearly necessary neck need neither nervous net network noise noisy none normal normally notice novel nowhere nucleus number nurse nut obey object ocean offer officer oil onion onto operate operation opinion opponent oppose option ordinary organize organized original originally ourselves outside oven overall owe own owner pack package pain painful painter palace pale pants paragraph parallel parent parking particular particularly pass passenger passion passport path patient pattern pay peaceful penny per percent percentage perform performance perhaps permission permit personality pet petrol photograph photographer photography physical physics piano pick pilot pin pink pipe pitch plain planet plastic platform pleasant plenty pocket poem poet poetry point poison poisonous police policeman policy polite pollution pool pop population position possession possibility poster pot pour power powerful practical practice pray prayer predict prefer pregnant preparation prepare presence present preserve president press pressure pretend previous previously price priest primary prince princess print printer printing prison prisoner private prize probably produce producer production profession professional professor profile program progress promise pronounce pronounced pronunciation proper properly property protect protection proud prove provide public publish pull punish punishment pupil pure purpose push quality quantity queen question quiet quietly quite race racing railway raise range rapid rapidly rare rarely rate rather reach react reaction realize reason reasonable receive recent recently reception recipe recognize recommend recommendation record recording recover recycle reduce reduction refer refuse region regular regularly relation relationship relative relaxed relaxing release relevant reliable religion religious rely remain remark remember remind remote rent repair repeat replace reply report reporter request require research researcher reserve resort resource respect respond response responsible rest result retire return review revise revision reward rhythm rice rid right ring rise risk robot rock role roof round route royal rubbish rude rugby rule run runner running sadly safe safety sail sailing sailor salad salary sale salt sand satellite satisfied satisfy save saving scale scary scene schedule scheme school science scientific scientist score scream screen sea search season seat second secondly secret secretary section sector secure see seem select selection self sense sensible separate separated series serious seriously servant serve service set setting settle several shake shall shape share sharp sheet shelf shell shelter shift shine ship shocked shocking shoot shop shopping short should shoulder shout shut shy side sight sign signal significant silence silent silly silver similar similarity simple simply since sincere sing singing single sink sir site situation size ski skiing skill skin sky slave sleep slice slide slight slightly slow slowly smell smile smoke smoking smooth snake snow soap soccer social society sock soft software soil soldier solid solution solve somehow someone something sometimes somewhat somewhere son song soon sort soul sound sour source south southern space speak speaker special specialist specific specifically speech speed spell spelling spend spice spicy spiritual split spoken spoon spot spread square stadium stage stamp stand standard star stare start state statement station stay steal steep step stick sticky stiff still stock stomach stone store storm straight strange stranger strategy stream strength stress stressed strict strike string strong strongly structure struggle studio stuff stupid subject submit substance succeed success successful successfully sudden suddenly suffer sugar suggest suggestion suit suitable summarize summary sun supply support supporter suppose sure surely surface surgery surprise surprised surprising surprisingly surround survey survive suspect swallow swear sweep sweet swim swimming switch symbol symptom system table tablet tail take tale talent talented talk tall tank tap tape target task taste tax taxi tea teach teacher teaching team tear technical technique technology teenage teenager telephone television tell temperature temporary tend tense tension term terrible test text textbook than thank thanks that the theater their theirs them themselves then theory there therefore they thick thief thin thing think third thirsty though thought thousand threat threaten through throw thumb thunder thus ticket tidy tie tight till time tin tiny tip tired title to today toe together toilet tomato tomorrow tongue tonight too tool top topic total totally touch tour tourism tourist toward towel tower town toy track trade tradition traditional traffic train trainer training transfer translate translation transport travel traveler treat treatment tree trend trick trip trouble truck true truly trust truth try tune tunnel turn TV twelve twenty twice twin type typical typically ugly ultimately umbrella unable uncle uncomfortable unconscious under underground underneath understand understanding underwear unemployed unemployment unexpected unfair unfortunate unfortunately uniform union unique unit unite united universe university unknown unless unlike unlikely unnecessary unpleasant until unusual up update upon upper upset upstairs upward urban urge urgent us use used useful user usual usually vacation valley valuable value van variety various vary vast vegetable vehicle version very victim victory video view viewer village violence violent virtual virus visible vision visit visitor vital voice volume volunteer vote wage wait waiter wake walk wall want war warm warn warning wash washing waste watch water wave way we weak weakness wealth wealthy wear weather website wedding Wednesday week weekend weigh weight welcome well west western wet what whatever wheel when whenever where whereas wherever whether which while whisper white who whole whom whose why wide widely wife wild wildlife will willing win wind window wine wing winner winter wire wise wish with within without witness woman wonder wonderful wood wooden wool word work worker working world worried worry worse worst worth would wound wrap write writer writing written wrong yard yeah year yellow yes yesterday yet you young your yours yourself youth zero zone",
+
+            B1: "abandon ability able abnormal abolish abortion absence absent absolute absolutely absorb abstract academic accent accept acceptable access accident accidental accidentally accommodate accommodation accompany accomplish account accountant accurate accurately accuse achieve achievement acknowledge acquire across act action active activist activity actual actually adapt add addition additional address adequate adequately adjust administration administrative admire admission admit adopt adult advance advanced advantage adventure advertise advertisement advertising advice advise adviser advocate affair affect afford afraid after afternoon afterwards again against age aged agency agenda agent aggressive ago agree agreement agriculture ahead aid aim air aircraft airline airport alarm alcohol alcoholic alive all allow almost alone along alongside aloud already also alter alternative altogether always amazed amazing ambition ambitious among amount analyze analysis ancestor ancient anger angle angry animal anniversary announce announcement annual annually another answer anticipate anxiety anxious any anybody anymore anyway anywhere apart apartment apologize apology app apparent apparently appeal appear appearance appetite application apply appoint appointment appreciate appreciation approach appropriate approval approve approximately architect architecture area argue argument arise arm armed arms army around arrange arrangement arrest arrival arrive article artificial artist artistic as ash ashamed aside ask asleep aspect assess assessment assign assignment assist assistance assistant associate associated association assume assumption assure at athlete athletic atmosphere attach attachment attack attempt attend attention attitude attorney attract attraction attractive attribute audience author authority automatic automatically available average avoid await award aware awareness away awful awkward back background backward backwards bacteria bad badly bag balance balanced ball ban band bank bar bare barely bargain barrier base based basic basically basis basket bath bathroom battery battle be beach beam bear beat beautiful beauty because become bed bedroom beer before begin beginning behalf behave behavior behind being belief believe bell belong below belt bend beneath beneficial benefit beside besides best bet better between beyond bicycle bid big bill billion bind biological biology birth biscuit bit bite bitter black blade blame blank blind block blog blood blow blue board boat body boil bomb bond bone book boot border bored boring born borrow boss both bother bottom bound bowl box boy boyfriend brain branch brand brave bread break breakfast breast breath breathe breathing breed brick bridge brief briefly bright brilliant bring broad broadcast broken brother brown brush bubble budget build building bullet bunch burn burst bury business busy but butter buy buyer by cabinet cable cafe cake calculate calculation call calm camera camp campaign camping campus can cancel cancer candidate cap capable capacity capital captain capture car card care career careful carefully careless carpet carry case cash cast castle cat catch category cause cease ceiling celebrate celebration celebrity cell cent central center century ceremony certain certainly chain chair chairman challenge challenging champion championship chance change channel chapter character characteristic charge charity chart chase chat cheap cheat check cheek cheerful cheese chef chemical chemistry chest chicken chief child childhood chip chocolate choice choose church cigarette cinema circle circumstance cite citizen civil civilian claim clarify class classic classical classroom clause clean clear clearly clerk clever client cliff climate climb clock close closed closely cloth clothes clothing cloud club clue coach coal coast coat code coffee coin cold collapse colleague collect collection college color column combination combine come comedy comfort comfortable command comment commercial commission commit commitment committee common commonly communicate communication community company compare comparison compete competition competitive competitor complain complaint complete completely complex complicated component computer concentrate concentration concept concern concerned concerning concert conclude conclusion concrete condition conduct conference confidence confident confirm conflict confront confuse confused confusing connect connection conscious consequence conservative consider considerable considerably consist consistent constant constantly construct construction consult consumer contact contain container contemporary content contest context continent continue continuous contract contrast contribute contribution control convenient convention conventional conversation convert convince convinced cook cooker cooking cool cooperate cooperation cope copy core corner corporate corporation correct correction correctly cost cottage cotton could council count counter country countryside county couple courage course court cousin cover coverage cow crack craft crash crazy cream create creation creative creature credit crew crime criminal crisis criterion critic critical criticism criticize crop cross crowd crowded crucial cruel crush cry cultural culture cup cure curious currency current currently curtain curve custom customer cut cycle dad daily damage dance dancer dancing danger dangerous dare dark darkness data database date daughter day dead deal dealer dear death debate debt decade December decent decide decision decision-making declare decline decorate decoration decrease deep deeply defeat defend defense defendable defensive define definite definitely definition degree delay deliberate deliberately delicate delicious delight delighted deliver delivery demand demonstrate demonstration dentist deny depart department departure depend dependent deposit depression depth derive describe description desert deserve design designer desire desk desperate desperately despite destination destroy destruction detail detailed detect detective determination determine determined develop development device devote diagram dialogue diamond diary dictionary die diet differ difference different differently difficult difficulty dig digital dignity dimension dinner direct direction directly director dirt dirty disadvantage disagree disappear disappoint disappointed disappointing disappointment disaster disc discipline discount discover discovery discuss discussion disease dish disk dismiss display distance distant distinct distinction distinguish distribute distribution district disturb divide division divorce do doctor document documentary dog dollar domestic dominate donate donation door double doubt down downstairs downward dozen draft drag drama dramatic dramatically draw drawing dream dress drink drive driver drop drought drug dry due during dust duty DVD each eager ear early earn earth earthquake easily east eastern easy eat economic economics economy edge edit edition editor educate educated education educational effect effective effectively efficiency efficient effort egg eight eighteen eighty either elderly elect election electric electrical electricity electronic element elephant eleven eliminate else elsewhere email embarrassed embarrassing embrace emerge emergency emotion emotional emphasis emphasize employ employee employer employment empty enable encounter encourage encouraging end enemy energy engage engaged engine engineer engineering enhance enjoy enormous enough ensure enter enterprise entertain entertainment enthusiasm enthusiastic entire entirely entitle entrance entry environment environmental episode equal equally equipment equivalent era error escape especially essay essential essentially establish establishment estate estimate euro evaluate even evening event eventually ever every everybody everyone everything everywhere evidence evil evolve exact exactly exam examination examine example exceed excellent except exception exchange excited excitement exciting exclude excuse executive exercise exhaust exhausted exhausting exhibit exhibition exist existence exit expand expansion expect expectation expenditure expense expensive experience experienced experiment expert explain explanation explode exploration explore explosion export expose express expression extend extension extensive extent extra extraordinary extreme extremely eye face facility fact factor factory fail failure fair fairly faith fall false fame familiar family famous fan fancy far farm farmer farming fascinating fashion fast fasten fat father fault favor favorite fear feather feature February federal fee feed feedback feel feeling fellow female fence festival fetch fever few fiction field fifteen fifth fifty fight figure file fill film final finally finance financial find finding fine finger finish fire firm firmly first firstly fish fishing fit fix flag flame flash flat flavor flexible flight float flood floor flour flow flower fly flying focus fold folk follow following food foot football for force forecast foreign forest forever forget forgive fork form formal format formation former formerly formula forth fortunate fortunately fortune forty forward found foundation four fourteen fourth frame free freedom freeze frequent frequently fresh Friday friend friendly friendship from front frozen fruit fry fuel full fully fun function fund fundamental funding funny fur furniture further furthermore future gain gallery game gang gap garage garden gas gate gather gear gender gene general generally generate generation generous genetic genius gentle gentleman genuine genuinely geography gesture get ghost giant gift gifted girl girlfriend give glad glance glass global globe glove go goal god gold golden golf good goodbye goods govern government governor grab grade gradually graduate grain grand grandfather grandmother grandparent grant grass grateful grave great greatly green greet grey ground group grow growth guarantee guard guess guest guide guideline guilty guitar gun guy habit hair half hall hand handle hang happen happily happiness happy harbor hard hardly harm harmful hat hate have he head headache headline health healthy hear hearing heart heat heating heaven heavily heavy heel height helicopter hell hello help helpful hence her here hero herself hesitate hey hi hide high highlight highly highway hill him himself hip hire historic historical history hit hobby hockey hold hole holiday hollow holy home homework honest honesty honor hope horrible horror horse hospital host hot hotel hour house household housing how however huge human humorous humor hungry hunt hurry hurt husband I ice idea ideal ideally identify identity if ignore ill illegal illness illustrate illustration image imagination imagine immediate immediately impact impatient imply import importance important impose impossible impress impressed impression impressive improve improvement in inability incident include including income incorporate increase increasingly incredible indeed independence independent index indicate indication indirect individual indoor industrial industry inevitable inevitably infect infection inflation influence inform informal information initial initially initiative injure injury inner innocent innovation innovative input inquiry insect inside insight insist inspect inspection installation instance instant instead instinct institution institutional instruction instructor instrument insurance intellectual intelligence intelligent intend intense intention interact interaction interest interested interesting internal international internet interpret interpretation interrupt interval interview into introduce introduction invest investigate investigation investment investor invisible invitation invite involve involved involvement iron island isolate isolated issue it its itself jacket January jeans jet job join joint joke journal journalist journey joy judge judgment juice July June junior just justice justify keen keep key keyboard kick kid kill killing kind king kiss kitchen knee knife knock know knowledge label laboratory lack lady lake lamp land landscape language large largely last late lately later latest laugh laughter launch law lawyer lay layer lazy lead leader leadership leading leaf league learn learning least leather leave lecture left leg legal leisure lemon lend length less lesson letter level liberal library license lie life lifestyle lift light like likely limit limitation limited line link lip liquid list listen listener literature little live lively living load loan local locate location lock logic logical lonely long look loose lose loss lost lot loud loudly love lovely low lower luck lucky luggage lung luxury machine mad magazine magic mail main mainly maintain maintenance major majority make male man manage management manager manner manufacture manufacturing many map march mark market marketing marriage married marry mass massive master match material mathematics matter maximum may maybe me meal mean meaning means meanwhile measure measurement meat mechanism media medical medicine medium meet meeting melt member membership memory mental mention menu mere merely mess message metal method meter middle midnight might mild mile military milk million mind mine mineral minimum minister minor minority minute mirror miss missing mission mistake mix mixed mixture mobile mode model moderate modern modify moment Monday money monitor monkey month mood moon moral more moreover morning most mostly mother motion motivate motivation motor mountain mouse mouth move movement movie much mud multiple multiply murder muscle museum music musical musician must my myself mysterious mystery nail naked name narrative narrow nation national native natural naturally nature near nearby nearly neat necessarily necessary neck need negative neglect negotiate negotiation neighbor neighborhood neither nerve nervous net network neutral never nevertheless new newly news newspaper next nice night nine nineteen ninety no nobody noise noisy none nonetheless nor normal normally north northern nose not note nothing notice novel November now nowadays nowhere nuclear number numerous nurse nut obey object objective obligation observation observe obtain obvious obviously occasion occasional occasionally occupy occur ocean October odd of off offend offense offensive offer office officer official often oh OK old on once one onion online only onto open opening operate operation opinion opponent opportunity oppose opposed opposite opposition option or orange order ordinary organ organization organize organized origin original originally other otherwise ought our ours ourselves out outcome outdoor outdoors outline output outside outstanding oven overall overcome oversea overseas owe own owner pace pack package page pain painful paint painter painting pair palace pale pan panel panic pants paper parallel parent park parking part participant participate participation particular particularly partly partner partnership party pass passage passenger passion passport past path patience patient pattern pause pay payment peace peaceful pen pencil penny people pepper per perceive percent percentage perfect perfectly perform performance perhaps period permanent permanently permission permit person personal personality personally persuade pet phase phenomenon philosophy phone photo photograph photographer photography physical physics piano pick picture piece pig pile pin pink pipe pitch place plain plan plane planet plant plastic plate platform play player pleasant please pleased pleasure plenty plot plus pocket poem poet poetry point poison poisonous police policeman policy polite political politician politics pollution pool poor pop popular population port portion pose position positive possess possession possibility possible possibly post pot potato potential potentially pound pour poverty power powerful practical practice praise pray prayer predict prediction prefer preference pregnant preparation prepare presence present presentation preserve press pressure pretend pretty prevent previous previously price pride priest primary primarily prince princess principal principle print printer printing prior priority prison prisoner privacy private prize probably problem procedure proceed process produce producer production profession professional professor profile profit program progress project promise promote promotion prompt proof proper properly property proportion proposal propose prospect protect protection protein protest proud prove provide psychological psychologist psychology public publication publish pull punish punishment pupil pure purely purpose pursue push put qualification qualified quality quantity quarter queen question quick quickly quiet quietly quit quite quote race racing radio rail railway rain raise range rank rapid rapidly rare rarely rate rather raw reach react reaction read reader reading ready real realistic reality realize really reason reasonable reasonably recall receipt receive recent recently reception recipe recognize recommend recommendation record recording recover recovery recycle reduce reduction refer reference reflect reform refuse regard regardless region regional register regret regular regularly reject relate related relation relationship relative relatively relax relaxed relaxing release relevant reliable relief religion religious rely remain remark remarkable remember remind remote removal remove rent repair repeat replace reply report reporter represent representative reputation request require requirement rescue research researcher reservation reserve resident resist resistance resolve resort resource respect respective respectively respond response responsibility responsible rest restaurant restore restrict restriction result retain retire retirement return reveal review revise revision revolution reward rhythm rice rid ride right ring rise risk river road robot rock role romantic roof room root rough roughly round route routine row royal rubbish rude rugby rule run runner running rural rush sad sadly safe safety sail sailing sailor salad salary sale salt same sample sand satellite satisfied satisfy save saving say scale scan scare scared scary scene schedule scheme school science scientific scientist scope score scratch screen sea search season seat second secondly secret secretary section sector secure security see seek seem select selection self sell send senior sense sensible sensitive sentence separate separated sequence series serious seriously servant serve service session set setting settle seven seventeen seventy several severe sex sexual shade shadow shake shall shame shape share sharp sheet shelf shell shelter shift shine ship shock shocked shocking shoot shooting shop shopping short shortly shot should shoulder shout show shower shut shy sick side sight sign signal significant significantly silence silent silly silver similar similarity simple simply since sincere sing singer single sink sir site situation six sixteen sixty size ski skiing skill skin sky slave sleep slice slide slight slightly slow slowly small smart smell smile smoke smoking smooth snake snow so soap soccer social society sock soft software soil soldier solid solution solve somehow someone something sometimes somewhat somewhere son song soon sort soul sound sour source south southern space speak speaker special specialist specific specifically speech speed spell spelling spend sphere spice spicy spiritual split spoken spoon spot spread spring square stable stadium stage stamp stand standard star stare start state statement station statistical statistics status stay steal steep step stick sticky stiff still stock stomach stone store storm story straight strange stranger strangers strategy stream strength stress stressed strict strike string strong strongly structure struggle student studio stuff stupid stupidly subject submit subsequent subsequently substance substantial substantially substitute succeed success successful successfully such sudden suddenly suffer sufficient sugar suggest suggestion suit suitable sum summarize summary summer sun Sunday super supermarket supply support supporter suppose sure surely surface surgery surprise surprised surprising surprisingly surround survey survive suspect swallow swear sweep sweet swim swimming switch symbol symptom system table tablet tail take tale talent talented talk tall tank tap tape target task taste tax taxi tea teach teacher teaching team tear technical technique technology teenage teenager telephone television tell temperature temporary tend tense tension term terrible terribly test text textbook than thank thanks that the theater their theirs them themselves then theory there therefore they thick thief thin thing think third thirsty though thought thousand threat threaten through throw thumb thunder thus ticket tidy tie tight till time tin tiny tip tired title to today toe together toilet tomato tomorrow tongue tonight too tool top topic total totally touch tour tourism tourist toward towel tower town toy track trade tradition traditional traffic train trainer training transfer translate translation transport transportation travel traveler treat treatment tree trend trick trip trouble truck true truly trust truth try T-shirt Tuesday tune tunnel turn TV twelve twenty twice twin type typical typically ugly ultimately umbrella unable uncle uncomfortable unconscious under underground underneath understand understanding underwear unemployed unemployment unexpected unfair unfortunate unfortunately uniform union unique unit unite united universe university unknown unless unlike unlikely unnecessary unpleasant until unusual up update upon upper upset upstairs upward urban urge urgent us use used useful user usual usually vacation valley valuable value van variety various vary vast vegetable vehicle version very victim victory video view viewer village violence violent virtual virus visible vision visit visitor vital voice volume volunteer vote wage wait waiter wake walk wall want war warm warn warning wash washing waste watch water wave way we weak weakness wealth wealthy wear weather website wedding Wednesday week weekend weigh weight welcome well west western wet what whatever wheel when whenever where whereas wherever whether which while whisper white who whole whom whose why wide widely wife wild wildlife will willing win wind window wine wing winner winter wire wise wish with within without witness woman wonder wonderful wood wooden wool word work worker working world worried worry worse worst worth would wound wrap write writer writing written wrong yard yeah year yellow yes yesterday yet you young your yours yourself youth zero zone",
+
+            B2: "abandon absolute absorb abstract academic accent acceptable accidentally accommodate accommodation accompany accomplish account accountant accuracy accurate accurately accuse acknowledge acquire acquisition activate actual adapt addiction additional adequate adequately adjust adjustment administration administrative administrator admire admission admit adolescent adopt adoption advance advanced affair affection afford agency agenda aggressive agricultural agriculture aid aircraft alarm alcohol alcoholic alien align alignment alike allege allegation alliance allocate allocation allowance ally alongside alter altogether amateur ambiguous ambition ambitious ambulance amend amendment among ample amuse amusement analyze analyst ancestor anger angle anniversary announce announcement annual annually anonymous anticipate anxiety anxious apologize apology apparatus apparent apparently appeal appetite applause applicable applicant application appoint appointment appreciate appreciation approach appropriate appropriately approval approve approximately arbitrary architect architecture archive arise armed arms army arrest arrival artificial artistic ash ashamed aside aspect aspiration aspire assemble assembly assert assertion assess assessment asset assign assignment assistance associate associated association assume assumption assure asylum athlete athletic atmosphere attach attachment attack attain attempt attendance attribute auction audio audit authority automatic automatically autonomy availability await awareness awkward back backdrop badge bail balance balanced ballet balloon ballot ban bandwidth bank bankrupt bankruptcy banner bare barely bargain barrel barrier basement basically batch battle beam bear beast behalf behavioral beloved bench benchmark beneath beneficial beneficiary benefit beside besides bet betray bias bid bind biography biological biology bitter bizarre blade blame blast bleed blend bless blessing blind boast bold bomb bombing bond bonus booking boom boost border bounce bound boundary bow breach break breakdown breakthrough breed brick brief briefly brilliant broadcast broadly browser brutal bubble buck buddy budget buffer bug bulk bullet bunch burden bureaucracy burial burn burst bury cabin cabinet calculation canvas capability capable capacity capitalism capitalist capture carbon care cargo carriage carrier carve casino casual casually casualty catalog cater cattle caution cautious cave cease ceiling cemetery chamber chaos characteristic characterize charity charm charter chase cheat cheek cheer choir chronic chunk circulate circulation citizenship civic civilian civilization clarify clarity clash classic classification classify clerk cliff clinic clip coastal coincide coincidence collaborate collaboration collective collision colonial colony combat commence commentary commentator commerce commercial commissioner commodity communist companion comparable comparative compassion compel compelling compensate compensation competence competent compile complement complex complexity compliance complicate complication comply compose composer composition compound comprehensive comprise compulsory conceive conception concession condemn conduct confer confess confession confidence configuration confine confirm confirmation confront confrontation confusion congratulate congregation congressional consent consequence consequently conservation conservative considerable considerably consistency consistent consolidate conspiracy constitute constitution constitutional constraint consult consultant consultation consumption contemplate contempt contend content contention contest continual continually contractor contradict contradiction contrary contribute contributor controversial controversy convenience convenient convention conventional conversion convey convict conviction cooperate cooperative coordinate coordination cop cope copyright corporate corporation correlate correlation correspond correspondence correspondent corresponding corrupt corruption costly council counseling counselor counterpart countless coup courtesy coverage crack craft crawl creativity creator credibility credible creep critique crown crucial cruise crush crystal cult curiosity curious curriculum custody cute dairy dam damaging dare darkness database dawn deadline deadly dealer debris debut decision-making decisive declaration dedicate dedicated dedication deed deem default defect defensive deficiency deficit delicate delight delighted delivery demanding democracy democratic demographic demonstrate demonstration denial dense density depart departure dependent depict deploy deployment deposit depress depressed depressing depression derive descend descent designate desirable desktop desperate desperately destruction destructive detail detain detection detention deteriorate determination devastate devastating device devise devote diagnose diagnosis dictate dictator differentiate dignity dilemma dimension diminish dip diplomat diplomatic directory disability disabled disagreeable disappointment disastrous discard discharge disclose disclosure discourage discretion discrimination dismissal disorder displace display disposal dispose dispute disrupt disruption dissolve distinction distinctive distort distribute distribution diverse diversity divine divorce doctrine documentation domain dominance dominant donate donation donor dose dot downtown drain dramatic dramatically drift drought dull dump duration dynamic dynamics eagerly earnings ease echo ecological ecology economic economics economist editorial efficiently ego elaborate elbow elderly election electoral elegance elegant elementary elevate eligible elite embark embarrassment embassy embed embody emerge emergence emerging emission emotional emotionally emphasis emphasize empirical enable enclose encompass encounter encourage encouragement endeavor endless endorse endorsement enforcement engage engagement enhance enjoyment enquiry enrich enroll ensue enterprise enthusiasm enthusiast enthusiastic entirety entitle entity entrepreneur envelope epidemic equality equation equip equivalent era erect erupt escalate essence essential essentially establish establishment estate estimate eternal ethic ethical ethnic evacuate evaluation evident evidently evoke evolutionary exaggerate excellence exception exceptional excess excessive exclude exclusion exclusive exclusively execute execution executive exert exile exit exotic expansion expectation expenditure expertise expire explicit explicitly exploit exploitation exploration explosive expose exposure extend extension extensive extensively extract fabric facilitate faction faculty fade fairness fake fame familiarity fantasy fatal fate favorable feat feature federal fee feedback fellow feminist fever fiber fierce film-maker filter fine firearm firm firmly fit fixture flaw flawed fleet flesh flexibility flourish fluid footage foreigner forge format formation formerly formula formulate forth forthcoming fortunate foster foundation founder fraction fragile fragment framework fraud free freedom frequency frequent fulfill full-time fundamentally furious furthermore fusion gallon gambling gaming gathering gaze gear gender gene genetic genius genuine genuinely grim grip gross guarantee guerrilla guidance guideline habitat halt handful handling handy harbor hardware harmony harsh harvest hatred haunt hazard height heighten heritage hierarchy high-profile highlight hilarious hip historian homeland hook hopeful hopefully horizon horn hostage hostile household housing humanitarian humanity humble hydrogen hypothesis identical identification ideological ideology idiot ignorance imagery immense immigration imminent implement implementation implication implicit imply impose imposing incentive incidence inclined inclusion incorporate incorrect incur index indication indicator indictment indigenous induce indulge inequality inevitable inevitably infamous infant infect infection infer inflation influential info infrastructure inhabitant inherent inherit inhibit initiate initiative inject injection injustice inmate innovation innovative input insert insider inspect inspection inspector inspiration instinct institutional instruct instrumental insufficient insult intact intake integrate integrated integration integrity intellectual intensify intensity intensive interact interaction interface interfere interference intermediate interrupt intervention intimate intrigue intriguing invalid invasion investor invisible invoke involvement irony irrelevant isolate isolated isolation jail jet joint journalism judicial junction jurisdiction jury justification justify kid kidney kingdom kit ladder landing landlord landmark lap largely laser latter lawn lawsuit layout leak leap legacy legend legendary legislation legislative legislature legitimate lengthy lesser lethal liable liberal liberation liberty license lifelong lifetime limb limitation linear linger listing liter literary literature liver lobby log logic logical logo long-standing loom loop lord loyalty lyric machinery magical magistrate magnetic magnitude mainland maintenance major make-up making mandate mandatory manipulate manipulation manuscript march marginal marine marker marketplace mask massacre mathematical mature maximize mayor measurement mechanism medication medieval meditation melody memo memoir memorial mentor merchant mercy mere merely merge merger merit methodology midst migration militant militia mill minimal minimize mining ministry minute miracle misery misleading missile mob mobility mobilize moderate modification momentum monk monopoly morality moreover mortgage mosque motion motivate motive motorist municipal mutual mutually myth naked nasty naval navigation necessity negotiate negotiation neighboring nest net neutral newly newsletter niche noble nod nominate nomination nonetheless non-profit norm notable notably notebook notify notorious novel novelty nursery nursing nutrition obesity obligation oblige obsess obsession occasional occasionally occupation occupy occurrence odds offering offspring ongoing onset openness opera operational opt optical optimism optimistic oral orchestra organic organizational orientation originate outbreak outfit outing outlet outlook outrage outsider overlook overly overnight oversee overturn overwhelm overwhelming pad parameter parental parish parliamentary partial partially passing passive pastor patent pathway patrol patron peak peasant peculiar peer penalty perceive perception permanently persistent personnel petition philosopher philosophical physician pioneer pipeline pirate pit pity placement plea plead pledge plug plunge pole poll pond pop portfolio portray postpone post-war potential potentially practitioner preach precedent precious precise precisely predecessor predictable predominantly preference pregnant prejudice preliminary premier premise premium prescribe prescription presently preservation preside presidential presumably presume prevail prevalence prevention prey principal prior privatization privilege probe problematic proceedings proceeds processing processor proclaim productive productivity profitable profound profoundly programming progressive prohibit promising prompt pronounce propaganda proportion prosecute prosecution prosecutor prospective prosperity protective protocol province provincial provision provoke psychiatric psychological publicity publishing pulse punch punk purchase pure purely pursuit puzzle quest questionnaire racial racism racist raid rally ranking rape ratio rational ray readily realization realm rear reasonable reasonably reasoning reassure rebel rebellion rebuild receiver recession reckless recognition reconstruct recount recover recovery recruit recruitment referee reform refugee refusal regain regardless regime registration regulate regulation regulator regulatory rehabilitate reign reinforce rejection relevance reliability reluctant remainder remains remedy reminder removal render renew renowned rental replacement reportedly representation reproduce republic resemblance reside residence residential residue resignation resistance respective respectively restoration restraint resume retail retailer retirement retreat retrieve revelation revenge reverse revival revive revolutionary rhetoric rid ridiculous rifle riot rip ritual robust rock rocket rod rotate rotation roughly ruin ruling rumor sacred sacrifice saint sake sanction say scattered skeptical scope screw scrutiny seal secular seemingly segment seize seldom selective senator sensation sensitivity sentiment separation serial settlement severely shade shaft shallow shame shape shaped shelter shift ship shock shortly shrink shrug sibling signature significance skilled skip skull slam slap slash slavery slot smash snap soak soar socialist solely solidarity solo sophisticated sophistication sound sovereignty spam span spare spark specialized specification specify specimen spectacle spectator spectrum spell sphere spin spine spotlight spouse spy squad squeeze stab stability stabilize stake standing stark statistical statistics steadily steam steep stem stereotype stimulate stimulus straightforward strand strategic strictly striking strip strive structural stumble stun stunning submission subscriber subscription subsequent subsequently subsidy subtle suburb suburban succession successive successor suck sue suicide suite sum superficial superior supervise supervision supervisor supplement supportive supposedly supreme surge surgical surplus surrender survival survivor suspend suspension sustainable swallow sympathetic syndrome tackle tag tap target tear teenager temple temporary tenant tender terminal terminate terms terrain terrific testify testimony texture thankfully theatrical theft theology theoretical therapist thereby thermal thesis thorough thoroughly thoughtful thread threshold thrilled thrive tide tighten timber timely tobacco tolerance tolerate toll top torture toss total toxic trace trademark trading tragedy tragic trail trailer trait transaction transcript transformation transit transmission transmit transparency transparent trap trauma treaty tremendous tribal tribe tribute trigger trio triumph troop trophy troubled trusteeship turnover twist typically ultimate undergo undergraduate underlying undermine undoubtedly unify unique unity universal up-to-date upgrade uphold utility utilize utterly valid validity vanish variable variation vertical via victory viewpoint villa violate violation virtue visible vocal voluntary voting vulnerable wander warming warrant warrior weaken weave weed well-being whatsoever whereby whilst whip wholly widen widow width willingness wipe wit withdrawal workout worship worthwhile worthy wrap wrist wrong yet yield",
+
+            C1: "abolish abortion absence absent absurdity abundance abuse academy accelerate accent acceptance accessible acclaim accommodate accomplishment accordance accordingly account accountability accountable accumulate accumulation accuracy accusation accused acid acquisition acre activation activist acute adaptation adhere adjacent adjustment administer administrative administrator admission adolescent adoption adverse advocate aesthetic affection aftermath aggression agricultural aide albeit alert alien align alignment alike allegation allege alliance allocate allocation allowance ally alter alteration alternate amateur ambassador ambiguous amendment amid analogy anchor angel anonymous apparatus appealing appetite applaud applicable appoint appreciation arbitrary architectural archive arena arguably arm array articulate ash aspiration aspire assassination assault assemble assembly assert assertion asset assign assistance asylum atrocity attain attendance attorney attribute auction audit authentic authorize auto autonomy availability await backdrop backing backup badge bail ballot banner bare barrel bass bat battlefield bay beam beast behalf behavioral beloved bench benchmark beneath beneficiary beside betray bias bind biography bishop bizarre blade blast bleed blend bless blessing boast bonus boom bounce boundary bow breach breakdown breakthrough breed briefly brilliant broadly browser brutal buck buddy buffer bulk burden bureaucracy burial cabin cabinet calculation canvas capitalism capitalist cargo carriage carrier carve casino casual casualty catalog cater cattle caution cautious cave cease cemetery chamber chaos characterize charm charter chronic chunk circulate circulation citizenship civic civilian clarity clash classification classify clinical closure coalition coastal coincide coincidence collaborate collaboration collective collision colonial colony combat commence commentary commentator commerce commercial commissioner commodity communist companion comparable comparative compassion compel compelling compensate compensation competence competent compile complement complexity compliance complication comply composer composition compound comprehensive comprise compulsory conceive conception concession condemn confer confess confession configuration confine confirmation confrontation confusion congregation congressional consent consequently conservation consistency consistent consolidate conspiracy constitute constitution constitutional constraint consultation contemplation contempt contend contention continual continually contractor contradict contradiction contrary contributor controversial controversy convergence conversion convey conviction cooperative coordinate coordination copyright correlate correlation correspondence correspondent corresponding corruption costly counseling counselor counterpart countless coup courtesy coverage credibility credible creep critique crown cruise cult curiosity curriculum custody cute dairy dam damaging dawn debris debut decision-making decisive declaration dedicate dedication deed deem default defect defensive deficiency deficit delicate delight demanding democracy democratic demographic denial dense density departure dependent depict deploy deployment deprivation derive descend descent designate desirable desktop desperate destruction destructive detain detection detention deteriorate devastation devise diagnose diagnosis dictate dictator differentiate dignity dilemma diminish dip diplomat diplomatic directory disability disabled disagreeable disastrous discard discharge disclose disclosure discourage discretion discrimination dismissal disorder displace disposal dispose dispute disrupt disruption dissolve distinction distinctive distort diverse diversity divine doctrine documentation domain dominance dominant donor dot downtown drain drift dull dump duration dynamic dynamics eagerly earnings ease echo ecological ecology economist editorial efficiently ego elaborate elbow electoral elegance elegant elementary elevate eligible elite embark embarrassment embassy embed embody emergence emerging emission emotional emotionally empirical enclose encompass endeavor endless endorse endorsement enforcement engagement enhance enquiry enrich enroll ensue enterprise enthusiasm enthusiast entirety entitle entity entrepreneur epidemic equality equation equip equivalent era erect erupt escalate essence establishment eternal ethic ethical ethnic evacuate evaluation evident evidently evoke evolutionary exaggerate excellence exceptional excess excessive exclusion exclusive exclusively execute execution exert exile exit exotic expenditure expertise expire explicit explicitly exploit exploitation exploration explosive exposure extension extensive extensively extract fabric facilitate faction faculty fade fairness fake familiarity fantasy fatal fate favorable feat federal fee feedback feminist fever fiber fierce film-maker filter firearm firm firmly fixture flaw flawed fleet flesh flexibility flourish fluid footage foreigner forge format formation formerly formula formulate forth forthcoming foster foundation founder fraction fragile fragment framework fraud frequency fulfillment fundamentally furious furthermore fusion gallon gambling gaming gathering gaze gear gender genetic genius genuine genuinely grim grip gross guarantee guerrilla guidance guideline habitat halt handful handling handy harbor hardware harmony harsh harvest hatred haunt hazard heighten heritage hierarchy high-profile highlight hilarious historian homeland hook hopeful horizon horn hostage hostile humanitarian humanity humble hydrogen hypothesis identical identification ideological ideology idiot ignorance imagery immense immigration imminent implement implementation implication implicit imposing incentive incidence inclined inclusion incorporate incorrect incur index indication indicator indictment indigenous induce indulge inequality infamous infant infect infection infer inflation influential infrastructure inhabitant inherent inhibit initiate initiative inject injection injustice inmate innovation innovative input insert insider inspect inspection inspector inspiration instinct institutional instruct instrumental insufficient insult intact intake integrate integrated integration integrity intellectual intensify intensity intensive interface interfere interference intermediate interrupt intervention intimate intrigue intriguing invalid invasion investor invisible invoke involvement irony irrelevant isolate isolated isolation jail jet joint journalism judicial junction jurisdiction jury justification justify kid kidney kingdom kit ladder landing landlord landmark lap largely laser latter lawn lawsuit layout leak leap legacy legend legendary legislation legislative legislature legitimate lengthy lesser lethal liable liberal liberation liberty license lifelong lifetime limb limitation linear linger listing liter literary literature liver lobby logic logical logo long-standing loom loop lord loyalty lyric machinery magical magistrate magnetic magnitude mainland maintenance make-up making mandate mandatory manipulate manipulation manuscript march marginal marine marker marketplace mask massacre mathematical mature maximize mayor measurement mechanism medication medieval meditation melody memo memoir memorial mentor merchant mercy mere merely merge merger merit methodology midst migration militant militia mill minimal minimize mining ministry minute miracle misery misleading missile mob mobility mobilize moderate modification momentum monk monopoly morality moreover mortgage mosque motion motivate motive motorist municipal mutual mutually myth naked nasty naval navigation necessity negotiate negotiation neighboring nest net neutral newly newsletter niche noble nod nominate nomination nonetheless non-profit norm notable notably notebook notify notorious novel novelty nursery nursing nutrition obesity obligation oblige obsess obsession occasional occasionally occupation occurrence odds offering offspring ongoing onset openness opera operational opt optical optimism optimistic oral orchestra organic organizational orientation originate outbreak outfit outing outlet outlook outrage outsider overlook overly overnight oversee overturn overwhelm overwhelming pad parameter parental parish parliamentary partial partially passing passive pastor patent pathway patrol patron peak peasant peculiar peer penalty perceive perception permanently persistent personnel petition philosopher philosophical physician pioneer pipeline pirate pit pity placement plea plead pledge plug plunge pole poll pond pop portfolio portray postpone post-war potential potentially practitioner preach precedent precious precise precisely predecessor predictable predominantly preference pregnant prejudice preliminary premier premise premium prescribe prescription presently preservation preside presidential presumably presume prevail prevalence prevention prey principal prior privatization privilege probe problematic proceedings proceeds processing processor proclaim productive productivity profitable profound profoundly programming progressive prohibit promising prompt pronounce propaganda proportion prosecute prosecution prosecutor prospective prosperity protective protocol province provincial provision provoke psychiatric psychological publicity publishing pulse punch punk purchase pure purely pursuit puzzle quest questionnaire racial racism racist raid rally ranking rape ratio rational ray readily realization realm rear reasonable reasonably reasoning reassure rebel rebellion rebuild receiver recession reckless recognition reconstruct recount recover recovery recruit recruitment referee reform refugee refusal regain regardless regime registration regulate regulation regulator regulatory rehabilitate reign reinforce rejection relevance reliability reluctant remainder remains remedy reminder removal render renew renowned rental replacement reportedly representation reproduce republic resemblance reside residence residential residue resignation resistance respective respectively restoration restraint resume retail retailer retirement retreat retrieve revelation revenge reverse revival revive revolutionary rhetoric rid ridiculous rifle riot rip ritual robust rock rocket rod rotate rotation roughly ruin ruling rumor sacred sacrifice saint sake sanction scattered skeptical scope screw scrutiny seal secular seemingly segment seize seldom selective senator sensation sensitivity sentiment separation serial settlement severely shade shaft shallow shame shape shaped shelter shift ship shock shortly shrink shrug sibling signature significance skilled skip skull slam slap slash slavery slot smash snap soak soar socialist solely solidarity solo sophisticated sophistication sound sovereignty spam span spare spark specialized specification specify specimen spectacle spectator spectrum spell sphere spin spine spotlight spouse spy squad squeeze stab stability stabilize stake standing stark statistical statistics steadily steam steep stem stereotype stimulate stimulus straightforward strand strategic strictly striking strip strive structural stumble stun stunning submission subscriber subscription subsequent subsequently subsidy subtle suburb suburban succession successive successor suck sue suicide suite sum superficial superior supervise supervision supervisor supplement supportive supposedly supreme surge surgical surplus surrender survival survivor suspend suspension sustainable swallow sympathetic syndrome tackle tag tap target tear teenager temple temporary tenant tender terminal terminate terms terrain terrific testify testimony texture thankfully theatrical theft theology theoretical therapist thereby thermal thesis thorough thoroughly thoughtful thread threshold thrilled thrive tide tighten timber timely tobacco tolerance tolerate toll top torture toss total toxic trace trademark trading tragedy tragic trail trailer trait transaction transcript transformation transit transmission transmit transparency transparent trap trauma treaty tremendous tribal tribe tribute trigger trio triumph troop trophy troubled trusteeship turnover twist typically ultimate undergo undergraduate underlying undermine undoubtedly unify unique unity universal up-to-date upgrade uphold utility utilize utterly valid validity vanish variable variation vertical via victory viewpoint villa violate violation virtue visible vocal voluntary voting vulnerable wander warming warrant warrior weaken weave weed well-being whatsoever whereby whilst whip wholly widen widow width willingness wipe wit withdrawal workout worship worthwhile worthy wrap wrist wrong yet yield"
+        };
+
+        /**
+         * MÔ TẢ CÁC BẬC TRÌNH ĐỘ OXFORD CEFR & QUY MÔ VỐN TỪ ƯỚC TÍNH
+         */
+        const CEFR_PROFILES = {
+            "A1": {
+                title: "A1 - Sơ cấp (Beginner)",
+                vocabRange: "~500 – 1,000 từ",
+                desc: "Bạn nhận diện được các từ vựng tiếng Anh cơ bản và thiết yếu nhất trong giao tiếp hằng ngày thuộc nhóm nền tảng Oxford 3000."
+            },
+            "A2": {
+                title: "A2 - Cơ bản (Elementary)",
+                vocabRange: "~1,000 – 1,800 từ",
+                desc: "Bạn nắm vững vốn từ vựng giao tiếp thông dụng về đời sống, công việc, mua sắm và môi trường xung quanh."
+            },
+            "B1": {
+                title: "B1 - Trung cấp (Intermediate)",
+                vocabRange: "~1,800 – 2,600 từ",
+                desc: "Khá tốt! Bạn làm chủ phần lớn từ vựng giao tiếp và học thuật cơ bản trong danh sách Oxford 3000, đủ khả năng đọc hiểu văn bản phổ thông."
+            },
+            "B2": {
+                title: "B2 - Trung cao cấp (Upper-Intermediate)",
+                vocabRange: "~2,600 – 3,800 từ",
+                desc: "Ấn tượng! Bạn thông thạo kho từ vựng Oxford 3000 và đã mở rộng sang nhiều từ học thuật, trừu tượng thuộc Oxford 5000."
+            },
+            "C1": {
+                title: "C1 - Cao cấp (Advanced)",
+                vocabRange: "~3,800 – 5,000+ từ",
+                desc: "Xuất sắc! Vốn từ của bạn đạt độ sâu và sắc thái tinh tế chuẩn Oxford 5000, đủ năng lực đọc hiểu tài liệu chuyên ngành và diễn đạt tự nhiên."
+            }
+        };
+
+        /**
+         * 2. BỘ TỪ ĐIỂN & DỊCH THUẬT TRỰC TUYẾN ĐA TẦNG (LIVE DICTIONARY ENGINE)
+         */
+        const DictionaryService = {
+            CACHE_KEY: "oxford_vi_cache_v2",
+            cache: {},
+
+            init() {
+                try {
+                    const saved = localStorage.getItem(this.CACHE_KEY);
+                    if (saved) this.cache = JSON.parse(saved);
+                } catch (e) {
+                    this.cache = {};
+                }
+            },
+
+            saveCache() {
+                try {
+                    // Giới hạn cache tối đa 1,500 từ để tránh đầy localStorage
+                    const keys = Object.keys(this.cache);
+                    if (keys.length > 1500) {
+                        keys.slice(0, keys.length - 1500).forEach(k => delete this.cache[k]);
+                    }
+                    localStorage.setItem(this.CACHE_KEY, JSON.stringify(this.cache));
+                } catch (e) {
+                    console.warn("Cache storage limit reached");
+                }
+            },
+
+            getCached(word) {
+                return this.cache[word.toLowerCase()] || null;
+            },
+
+            /**
+             * Lấy dữ liệu đầy đủ cho 1 từ: Nghĩa tiếng Việt (Google Translate Dictionary),
+             * Phiên âm IPA, Từ loại, Định nghĩa Anh & Ví dụ (Free Dictionary API)
+             */
+            async fetchWordData(word) {
+                const key = word.toLowerCase();
+                if (this.cache[key] && this.cache[key].meanings && this.cache[key].meanings.length > 0) {
+                    return this.cache[key];
+                }
+
+                const [viResult, enResult] = await Promise.all([
+                    this.fetchVietnameseMeanings(key),
+                    this.fetchEnglishDetails(key)
+                ]);
+
+                const merged = {
+                    word: word,
+                    primaryMeaning: viResult.primary || "Đang cập nhật nghĩa",
+                    meanings: viResult.allMeanings.length > 0 ? viResult.allMeanings : (viResult.primary ? [viResult.primary] : []),
+                    groupedMeanings: viResult.grouped || [],
+                    phonetic: enResult.phonetic || "",
+                    pos: enResult.pos || (viResult.grouped[0]?.pos || ""),
+                    enDefinition: enResult.definition || "",
+                    example: enResult.example || "",
+                    audioUrl: enResult.audioUrl || ""
+                };
+
+                if (merged.meanings.length > 0) {
+                    this.cache[key] = merged;
+                    this.saveCache();
+                }
+                return merged;
+            },
+
+            // Gọi Google Translate API (dt=t & dt=bd để lấy toàn bộ từ điển đồng nghĩa theo từ loại)
+            async fetchVietnameseMeanings(word) {
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=${encodeURIComponent(word)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error("Google API failed");
+                    const data = await res.json();
+
+                    const primary = data?.[0]?.[0]?.[0]?.trim() || "";
+                    const allSet = new Set();
+                    if (primary) allSet.add(primary.toLowerCase());
+
+                    const grouped = [];
+                    // data[1] chứa mảng từ điển phân theo từ loại (noun, verb, adjective, adverb...)
+                    if (Array.isArray(data?.[1])) {
+                        data[1].forEach(group => {
+                            const pos = group[0] || "";
+                            const terms = Array.isArray(group[1]) ? group[1] : [];
+                            if (terms.length > 0) {
+                                grouped.push({ pos, terms: terms.slice(0, 8) });
+                                terms.forEach(t => {
+                                    if (t && typeof t === "string") allSet.add(t.trim().toLowerCase());
+                                });
+                            }
+                        });
+                    }
+
+                    return {
+                        primary: primary || Array.from(allSet)[0] || "",
+                        allMeanings: Array.from(allSet),
+                        grouped
+                    };
+                } catch (err) {
+                    // Fallback sang MyMemory API nếu Google API bị chặn mạng
+                    try {
+                        const fallbackUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|vi`;
+                        const res2 = await fetch(fallbackUrl);
+                        const data2 = await res2.json();
+                        const translated = data2?.responseData?.translatedText?.trim() || "";
+                        const parts = translated.split(/[,;]/).map(s => s.trim()).filter(Boolean);
+                        return {
+                            primary: parts[0] || translated,
+                            allMeanings: parts.map(p => p.toLowerCase()),
+                            grouped: parts.length ? [{ pos: "nghĩa", terms: parts }] : []
+                        };
+                    } catch (e2) {
+                        return { primary: "", allMeanings: [], grouped: [] };
+                    }
+                }
+            },
+
+            // Gọi Free Dictionary API để lấy IPA, câu ví dụ tiếng Anh và audio bản xứ
+            async fetchEnglishDetails(word) {
+                try {
+                    const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) return {};
+                    const data = await res.json();
+                    const entry = data?.[0];
+                    if (!entry) return {};
+
+                    let phonetic = entry.phonetic || "";
+                    let audioUrl = "";
+                    if (Array.isArray(entry.phonetics)) {
+                        for (const p of entry.phonetics) {
+                            if (!phonetic && p.text) phonetic = p.text;
+                            if (!audioUrl && p.audio) audioUrl = p.audio;
+                        }
+                    }
+
+                    let pos = "";
+                    let definition = "";
+                    let example = "";
+
+                    if (Array.isArray(entry.meanings)) {
+                        for (const m of entry.meanings) {
+                            if (!pos && m.partOfSpeech) pos = m.partOfSpeech;
+                            if (Array.isArray(m.definitions)) {
+                                for (const d of m.definitions) {
+                                    if (!definition && d.definition) definition = d.definition;
+                                    if (!example && d.example) example = d.example;
+                                    if (definition && example) break;
+                                }
+                            }
+                            if (definition && example) break;
+                        }
+                    }
+
+                    return { phonetic, pos, definition, example, audioUrl };
+                } catch (e) {
+                    return {};
+                }
+            },
+
+            // Dịch ngược câu trả lời tiếng Việt sang tiếng Anh (Layer 3 Semantic Check)
+            async reverseTranslateViToEn(viText) {
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=vi&tl=en&dt=t&dt=bd&q=${encodeURIComponent(viText)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) return [];
+                    const data = await res.json();
+
+                    const candidates = new Set();
+                    const mainEn = data?.[0]?.[0]?.[0];
+                    if (mainEn) candidates.add(mainEn.toLowerCase().trim());
+
+                    if (Array.isArray(data?.[1])) {
+                        data[1].forEach(g => {
+                            if (Array.isArray(g[1])) {
+                                g[1].forEach(w => candidates.add(w.toLowerCase().trim()));
+                            }
+                        });
+                    }
+                    return Array.from(candidates);
+                } catch (e) {
+                    return [];
+                }
+            }
+        };
+
+        /**
+         * 3. THUẬT TOÁN CHẤM ĐIỂM TIẾNG VIỆT THÔNG MINH 3 LỚP
+         */
+        const VietnameseGrader = {
+            removeDiacritics(str) {
+                return str
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/đ/g, "d")
+                    .replace(/Đ/g, "D");
+            },
+
+            normalize(str, stripPrefix = true) {
+                if (!str) return "";
+                let clean = str
+                    .toLowerCase()
+                    .replace(/\([^)]*\)/g, " ") // Bỏ nội dung trong ngoặc đơn (...)
+                    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~?"'“”]/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+
+                if (stripPrefix) {
+                    clean = clean.replace(/^(sự|việc|cái|con|người|tính|lòng|nỗi|niềm|có|bị|được|làm|có tính|một cách|thuộc về|mang tính)\s+/i, "");
+                }
+                return clean.trim();
+            },
+
+            levenshtein(a, b) {
+                const matrix = Array.from({ length: a.length + 1 }, () => []);
+                for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+                for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+                for (let i = 1; i <= a.length; i++) {
+                    for (let j = 1; j <= b.length; j++) {
+                        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j - 1] + cost
+                        );
+                    }
+                }
+                return matrix[a.length][b.length];
+            },
+
+            // Kiểm tra gốc từ tiếng Anh đơn giản (VD: accomplished -> accomplish)
+            isSameEnglishRoot(targetWord, candidateEn) {
+                const t = targetWord.toLowerCase().trim();
+                const c = candidateEn.toLowerCase().replace(/^(to|a|an|the)\s+/i, "").trim();
+                if (t === c) return true;
+                if (c.length >= 4 && t.length >= 4) {
+                    const prefixLen = Math.min(t.length, c.length) - 1;
+                    if (prefixLen >= 4 && t.slice(0, prefixLen) === c.slice(0, prefixLen)) return true;
+                }
+                return false;
+            },
+
+            async grade(userInput, targetWord, validMeanings) {
+                const rawNorm = this.normalize(userInput, false);
+                const strippedNorm = this.normalize(userInput, true);
+
+                if (!rawNorm) {
+                    return { status: "wrong", note: "Chưa nhập câu trả lời" };
+                }
+
+                // Tách nhiều nghĩa nếu người dùng gõ cách nhau bởi dấu phẩy, chấm phẩy hoặc gạch chéo
+                const userParts = userInput
+                    .split(/[,;/]+/)
+                    .map(p => this.normalize(p, true))
+                    .filter(Boolean);
+
+                if (!userParts.includes(strippedNorm)) userParts.unshift(strippedNorm);
+                if (!userParts.includes(rawNorm)) userParts.unshift(rawNorm);
+
+                // --- LỚP 1: KHỚP CHÍNH XÁC TỪ ĐIỂN ĐỒNG NGHĨA ---
+                for (const uPart of userParts) {
+                    for (const valid of validMeanings) {
+                        const vRaw = this.normalize(valid, false);
+                        const vStripped = this.normalize(valid, true);
+                        if (uPart === vRaw || uPart === vStripped) {
+                            return { status: "exact", note: "Khớp nghĩa từ điển Oxford" };
+                        }
+                    }
+                }
+
+                // --- LỚP 2: KHỚP KHÔNG DẤU THANH HOẶC LỖI CHÍNH TẢ NHỎ (FUZZY) ---
+                for (const uPart of userParts) {
+                    if (uPart.length < 2) continue;
+                    const uNoTone = this.removeDiacritics(uPart);
+
+                    for (const valid of validMeanings) {
+                        const vStripped = this.normalize(valid, true);
+                        const vNoTone = this.removeDiacritics(vStripped);
+
+                        if (uNoTone === vNoTone && uNoTone.length >= 3) {
+                            return { status: "fuzzy", note: "Đúng (chú ý dấu thanh tiếng Việt)" };
+                        }
+
+                        const dist = this.levenshtein(uPart, vStripped);
+                        const maxAllowed = vStripped.length >= 7 ? 2 : (vStripped.length >= 4 ? 1 : 0);
+                        if (dist > 0 && dist <= maxAllowed) {
+                            return { status: "fuzzy", note: "Đúng (chú ý lỗi chính tả nhỏ)" };
+                        }
+                    }
+                }
+
+                // --- LỚP 3: DỊCH NGƯỢC NGỮ NGHĨA TRỰC TUYẾN (VI -> EN) ---
+                const reverseCandidates = await DictionaryService.reverseTranslateViToEn(userParts[0]);
+                for (const cand of reverseCandidates) {
+                    if (this.isSameEnglishRoot(targetWord, cand)) {
+                        return { status: "exact", note: "Đúng nghĩa đồng nghĩa" };
+                    }
+                }
+
+                return { status: "wrong", note: "Chưa trùng khớp nghĩa" };
+            }
+        };
+
+        /**
+         * 4. BỘ ĐIỀU KHIỂN ỨNG DỤNG CHÍNH (APP CONTROLLER)
+         */
+        const app = {
+            // Kho từ hợp nhất: Array of { word, level }
+            allWords: [],
+            wordsByLevel: { A1: [], A2: [], B1: [], B2: [], C1: [] },
+
+            // Cấu hình bài thi
+            adaptiveCount: 20,
+            practiceLevel: "ALL",
+            practiceCount: 10,
+            voiceAccent: "en-US",
+
+            // Trạng thái phiên làm bài
+            quizMode: "adaptive", // 'adaptive' | 'practice' | 'review'
+            isInfiniteMode: false,
+            targetTotalQuestions: 20,
+            currentAdaptiveLevel: "B1",
+            questionQueue: [],
+            usedWordsInSession: new Set(),
+            currentWordObj: null,
+            currentWordData: null,
+            currentIndex: 0,
+            currentStreak: 0,
+            maxStreak: 0,
+            isAnswered: false,
+            isGrading: false,
+            quizStartTime: 0,
+            results: [],
+
+            // Trạng thái Tab Từ điển
+            dictLevelFilter: "ALL",
+            dictPage: 1,
+            dictPageSize: 24,
+            filteredDictWords: [],
+
+            // Khởi tạo toàn bộ hệ thống
+            async init() {
+                DictionaryService.init();
+                this.buildInitialCorpus();
+                this.bindUIEvents();
+                this.updateAllStatsUI();
+                this.handleDictFilterChange();
+
+                // Tải thêm dữ liệu mở rộng từ GitHub Oxford 5000 (không chặn giao diện, timeout 3s)
+                this.enrichCorpusFromGitHub();
+            },
+
+            // Xây dựng kho từ vựng chuẩn từ OXFORD_CORPUS nhúng sẵn (3,000+ từ)
+            buildInitialCorpus() {
+                const seen = new Set();
+                this.allWords = [];
+                this.wordsByLevel = { A1: [], A2: [], B1: [], B2: [], C1: [] };
+
+                ["A1", "A2", "B1", "B2", "C1"].forEach(lvl => {
+                    const tokens = OXFORD_CORPUS[lvl].split(/\s+/).map(w => w.trim()).filter(Boolean);
+                    tokens.forEach(w => {
+                        const lower = w.toLowerCase();
+                        if (!seen.has(lower)) {
+                            seen.add(lower);
+                            const entry = { word: w, level: lvl };
+                            this.allWords.push(entry);
+                            this.wordsByLevel[lvl].push(entry);
+                        }
+                    });
+                });
+
+                this.updateCorpusBadge();
+            },
+
+            // Hợp nhất thêm từ vựng từ nguồn mở Oxford 5000 GitHub nếu kết nối mạng sẵn sàng
+            async enrichCorpusFromGitHub() {
+                const urls = [
+                    "https://raw.githubusercontent.com/tyler-w-s/oxford-5000/main/oxford-5000.json",
+                    "https://raw.githubusercontent.com/Berehulia/oxford-3000/main/oxford-3000.json"
+                ];
+
+                const seen = new Set(this.allWords.map(item => item.word.toLowerCase()));
+                let addedCount = 0;
+
+                for (const url of urls) {
+                    try {
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 3000);
+                        const res = await fetch(url, { signal: controller.signal });
+                        clearTimeout(timeoutId);
+                        if (!res.ok) continue;
+
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            data.forEach(item => {
+                                const rawWord = (item.word || item.headword || "").trim();
+                                const rawLevel = (item.level || item.cefr || "B2").toUpperCase();
+                                const validLevel = ["A1", "A2", "B1", "B2", "C1"].includes(rawLevel) ? rawLevel : "B2";
+                                if (rawWord && /^[a-zA-Z\-]+$/.test(rawWord) && !seen.has(rawWord.toLowerCase())) {
+                                    seen.add(rawWord.toLowerCase());
+                                    const entry = { word: rawWord, level: validLevel };
+                                    this.allWords.push(entry);
+                                    this.wordsByLevel[validLevel].push(entry);
+                                    addedCount++;
+                                }
+                            });
+                        }
+                    } catch (e) {
+                        // Bỏ qua lặng lẽ nếu GitHub bị chặn hoặc timeout
+                    }
+                }
+
+                if (addedCount > 0) {
+                    this.updateCorpusBadge();
+                    this.handleDictFilterChange();
+                }
+            },
+
+            updateCorpusBadge() {
+                const formatted = this.allWords.length.toLocaleString("vi-VN");
+                document.getElementById("corpusCountText").textContent = `Kho từ Oxford: ${formatted} từ (A1–C1)`;
+            },
+
+            // Gắn các sự kiện giao diện & phím tắt
+            bindUIEvents() {
+                // Chọn số câu Adaptive Test (20 / 30)
+                document.querySelectorAll(".acount-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".acount-btn").forEach(b => {
+                            b.classList.remove("active", "bg-brand-600", "text-white", "border-brand-600");
+                            b.classList.add("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        });
+                        btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        btn.classList.add("active", "bg-brand-600", "text-white", "border-brand-600");
+                        this.adaptiveCount = parseInt(btn.dataset.acount, 10);
+                    });
+                });
+                document.querySelector('.acount-btn[data-acount="20"]')?.click();
+
+                // Chọn cấp độ luyện tập
+                document.querySelectorAll(".level-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".level-btn").forEach(b => {
+                            b.classList.remove("active", "bg-tealsoft-600", "text-white", "border-tealsoft-600");
+                            b.classList.add("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        });
+                        btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        btn.classList.add("active", "bg-tealsoft-600", "text-white", "border-tealsoft-600");
+                        this.practiceLevel = btn.dataset.level;
+                    });
+                });
+                document.querySelector('.level-btn[data-level="ALL"]')?.click();
+
+                // Chọn số câu luyện tập
+                document.querySelectorAll(".count-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".count-btn").forEach(b => {
+                            b.classList.remove("active", "bg-slate-900", "text-white", "border-slate-900");
+                            b.classList.add("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        });
+                        btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        btn.classList.add("active", "bg-slate-900", "text-white", "border-slate-900");
+                        this.practiceCount = parseInt(btn.dataset.count, 10);
+                    });
+                });
+                document.querySelector('.count-btn[data-count="10"]')?.click();
+
+                // Filter pills trong Tab Từ điển
+                document.querySelectorAll(".dict-lvl-pill").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".dict-lvl-pill").forEach(b => {
+                            b.classList.remove("active", "bg-brand-600", "text-white", "border-brand-600");
+                            b.classList.add("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        });
+                        btn.classList.remove("bg-white", "text-slate-600", "border-slate-200", "hover:bg-slate-50");
+                        btn.classList.add("active", "bg-brand-600", "text-white", "border-brand-600");
+                        this.dictLevelFilter = btn.dataset.dlevel;
+                        this.handleDictFilterChange();
+                    });
+                });
+                document.querySelector('.dict-lvl-pill[data-dlevel="ALL"]')?.click();
+
+                // Phím Enter trong ô nhập liệu
+                const input = document.getElementById("answerInput");
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        if (this.isGrading) return;
+                        if (!this.isAnswered) {
+                            this.submitAnswer();
+                        } else {
+                            this.nextQuestion();
+                        }
+                    }
+                });
+
+                // Phím tắt toàn cục: Ctrl+Space (Nghe phát âm), Alt+H (Gợi ý ví dụ)
+                document.addEventListener("keydown", (e) => {
+                    if (document.getElementById("quizScreen").classList.contains("hidden")) return;
+                    if (e.ctrlKey && e.code === "Space") {
+                        e.preventDefault();
+                        this.speakCurrentWord();
+                    } else if (e.altKey && e.key.toLowerCase() === "h") {
+                        e.preventDefault();
+                        this.toggleExampleHint();
+                    }
+                });
+            },
+
+            // Chuyển đổi giữa 3 Tab điều hướng chính
+            switchTab(tabName) {
+                ["test", "dictionary", "stats"].forEach(t => {
+                    document.getElementById(`tabContent-${t}`).classList.add("hidden");
+                    const btn = document.getElementById(`navTab-${t}`);
+                    btn.classList.remove("active", "bg-white", "text-brand-600", "shadow-sm");
+                    btn.classList.add("text-slate-600", "hover:text-slate-900");
+                });
+
+                document.getElementById(`tabContent-${tabName}`).classList.remove("hidden");
+                const activeBtn = document.getElementById(`navTab-${tabName}`);
+                activeBtn.classList.remove("text-slate-600", "hover:text-slate-900");
+                activeBtn.classList.add("active", "bg-white", "text-brand-600", "shadow-sm");
+
+                if (tabName === "stats") this.renderStatsTab();
+                if (tabName === "dictionary") this.renderDictGrid();
+                if (tabName === "test") this.updateAllStatsUI();
+            },
+
+            // Quản lý LocalStorage tiến độ học tập
+            getProgress() {
+                try {
+                    const raw = localStorage.getItem("oxford_mastery_progress_v2");
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                return {
+                    bestLevel: null,
+                    masteredWords: [],
+                    wrongWords: []
+                };
+            },
+
+            saveProgress(data) {
+                try {
+                    localStorage.setItem("oxford_mastery_progress_v2", JSON.stringify(data));
+                } catch (e) {}
+            },
+
+            updateAllStatsUI() {
+                const prog = this.getProgress();
+                document.getElementById("statBestLevel").textContent = prog.bestLevel
+                    ? CEFR_PROFILES[prog.bestLevel].title.split(" (")[0]
+                    : "Chưa đánh giá";
+                document.getElementById("statMasteredCount").textContent = `${prog.masteredWords.length.toLocaleString("vi-VN")} / ${this.allWords.length.toLocaleString("vi-VN")} từ`;
+                document.getElementById("statWrongCount").textContent = `${prog.wrongWords.length} từ`;
+
+                const quickBtn = document.getElementById("btnQuickReviewWrong");
+                if (prog.wrongWords.length > 0) {
+                    quickBtn.classList.remove("hidden");
+                } else {
+                    quickBtn.classList.add("hidden");
+                }
+            },
+
+            shuffleArray(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            },
+
+            // Lấy 1 từ ngẫu nhiên thuộc cấp độ chỉ định mà chưa dùng trong phiên
+            pickRandomWordByLevel(level) {
+                const pool = this.wordsByLevel[level] || this.allWords;
+                const available = pool.filter(item => !this.usedWordsInSession.has(item.word.toLowerCase()));
+                const source = available.length > 0 ? available : pool;
+                const picked = source[Math.floor(Math.random() * source.length)];
+                this.usedWordsInSession.add(picked.word.toLowerCase());
+                return picked;
+            },
+
+            // ==================== KHỞI TẠO CÁC CHẾ ĐỘ KIỂM TRA ====================
+
+            // 1. Adaptive CEFR Test (Bắt đầu ở B1, tăng/giảm độ khó linh hoạt)
+            async startAdaptiveTest() {
+                this.quizMode = "adaptive";
+                this.isInfiniteMode = false;
+                this.targetTotalQuestions = this.adaptiveCount;
+                this.currentAdaptiveLevel = "B1";
+                this.usedWordsInSession.clear();
+                this.questionQueue = [];
+
+                // Chọn câu đầu tiên ở B1 + prefetch trước 4 từ B1/B2/A2
+                const firstWord = this.pickRandomWordByLevel("B1");
+                this.questionQueue.push(firstWord);
+
+                await this.prepareAndLaunchQuiz(
+                    `Adaptive CEFR Test (${this.adaptiveCount} câu)`,
+                    [firstWord, this.pickRandomWordByLevel("B2"), this.pickRandomWordByLevel("A2")]
+                );
+            },
+
+            // 2. Luyện tập tùy chỉnh
+            async startCustomPractice() {
+                const prog = this.getProgress();
+                const onlyUnmastered = document.getElementById("chkOnlyUnmastered").checked;
+
+                let pool = this.practiceLevel === "ALL"
+                    ? [...this.allWords]
+                    : [...this.wordsByLevel[this.practiceLevel]];
+
+                if (onlyUnmastered) {
+                    const masteredSet = new Set(prog.masteredWords.map(w => w.toLowerCase()));
+                    const filtered = pool.filter(item => !masteredSet.has(item.word.toLowerCase()));
+                    if (filtered.length > 0) {
+                        pool = filtered;
+                    } else {
+                        this.showToast("Bạn đã thuộc hết từ ở cấp độ này! Hiển thị toàn bộ từ.");
+                    }
+                }
+
+                pool = this.shuffleArray(pool);
+                this.quizMode = "practice";
+                this.isInfiniteMode = (this.practiceCount === 0);
+                this.targetTotalQuestions = this.isInfiniteMode ? 9999 : Math.min(this.practiceCount, pool.length);
+                this.usedWordsInSession.clear();
+
+                this.questionQueue = this.isInfiniteMode ? pool : pool.slice(0, this.targetTotalQuestions);
+                this.questionQueue.forEach(w => this.usedWordsInSession.add(w.word.toLowerCase()));
+
+                const label = this.practiceLevel === "ALL"
+                    ? `Luyện tập tổng hợp${this.isInfiniteMode ? " (Vô tận)" : ""}`
+                    : `Luyện tập Oxford ${this.practiceLevel}`;
+
+                await this.prepareAndLaunchQuiz(label, this.questionQueue.slice(0, 6));
+            },
+
+            // 3. Ôn tập từ sai từ LocalStorage
+            async startReviewWrongFromStorage() {
+                const prog = this.getProgress();
+                if (!prog.wrongWords.length) return;
+                const wrongSet = new Set(prog.wrongWords.map(w => w.toLowerCase()));
+                const pool = this.shuffleArray(this.allWords.filter(item => wrongSet.has(item.word.toLowerCase())));
+                if (!pool.length) return;
+
+                this.switchTab("test");
+                this.quizMode = "review";
+                this.isInfiniteMode = false;
+                this.targetTotalQuestions = pool.length;
+                this.questionQueue = pool;
+
+                await this.prepareAndLaunchQuiz(`Ôn tập từ hay sai (${pool.length} từ)`, pool.slice(0, 6));
+            },
+
+            // 4. Ôn tập từ vừa làm sai sau bài kiểm tra
+            async retryWrongWords() {
+                const wrongWords = this.results
+                    .filter(r => r.evalResult.status === "wrong")
+                    .map(r => r.wordObj);
+                if (!wrongWords.length) return;
+
+                this.quizMode = "review";
+                this.isInfiniteMode = false;
+                this.targetTotalQuestions = wrongWords.length;
+                this.questionQueue = this.shuffleArray(wrongWords);
+
+                await this.prepareAndLaunchQuiz(`Ôn lại từ chưa nhớ (${wrongWords.length} từ)`, this.questionQueue.slice(0, 6));
+            },
+
+            // 5. Luyện 1 từ cụ thể từ Modal Từ điển
+            async practiceSingleWord(wordStr) {
+                this.closeWordDetailModal();
+                this.switchTab("test");
+                const found = this.allWords.find(w => w.word.toLowerCase() === wordStr.toLowerCase()) || { word: wordStr, level: "B1" };
+                this.quizMode = "review";
+                this.isInfiniteMode = false;
+                this.targetTotalQuestions = 1;
+                this.questionQueue = [found];
+
+                await this.prepareAndLaunchQuiz("Luyện tập từ vựng", [found]);
+            },
+
+            // Tải trước nghĩa từ điển cho các câu đầu tiên để không bị trễ khi làm bài
+            async prepareAndLaunchQuiz(modeLabel, wordsToPrefetch) {
+                this.showQuizSubScreen("loadingScreen");
+                this.currentIndex = 0;
+                this.currentStreak = 0;
+                this.maxStreak = 0;
+                this.results = [];
+                this.isAnswered = false;
+                this.quizStartTime = Date.now();
+
+                document.getElementById("quizModeBadge").textContent = modeLabel;
+                const endEarlyBtn = document.getElementById("btnEndInfiniteEarly");
+                if (this.isInfiniteMode) {
+                    endEarlyBtn.classList.remove("hidden");
+                } else {
+                    endEarlyBtn.classList.add("hidden");
+                }
+
+                // Tải song song tối đa 6 từ đầu tiên
+                await Promise.all(wordsToPrefetch.map(item => DictionaryService.fetchWordData(item.word)));
+
+                // Tiếp tục prefetch ngầm các câu tiếp theo trong hàng đợi
+                this.prefetchUpcomingWords(1, 8);
+
+                this.showQuizSubScreen("quizScreen");
+                await this.renderCurrentQuestion();
+            },
+
+            // Tải ngầm dữ liệu từ điển cho các câu sắp tới
+            prefetchUpcomingWords(startIdx, count) {
+                const slice = this.questionQueue.slice(startIdx, startIdx + count);
+                slice.forEach(item => {
+                    if (!DictionaryService.getCached(item.word)) {
+                        DictionaryService.fetchWordData(item.word).catch(() => {});
+                    }
+                });
+            },
+
+            // Hiển thị câu hỏi hiện tại
+            async renderCurrentQuestion() {
+                this.isAnswered = false;
+                this.isGrading = false;
+
+                // Xác định từ vựng cho câu hiện tại
+                if (this.quizMode === "adaptive") {
+                    if (!this.questionQueue[this.currentIndex]) {
+                        this.questionQueue[this.currentIndex] = this.pickRandomWordByLevel(this.currentAdaptiveLevel);
+                    }
+                    this.currentWordObj = this.questionQueue[this.currentIndex];
+                    // Prefetch ngầm cho cả 2 nhánh tăng/giảm cấp độ tiếp theo
+                    const levels = ["A1", "A2", "B1", "B2", "C1"];
+                    const idx = levels.indexOf(this.currentAdaptiveLevel);
+                    const upLvl = levels[Math.min(4, idx + 1)];
+                    const downLvl = levels[Math.max(0, idx - 1)];
+                    const candUp = this.pickRandomWordByLevel(upLvl);
+                    const candDown = this.pickRandomWordByLevel(downLvl);
+                    this._nextAdaptiveCandidates = { up: candUp, down: candDown, same: this.pickRandomWordByLevel(this.currentAdaptiveLevel) };
+                    DictionaryService.fetchWordData(candUp.word).catch(() => {});
+                    DictionaryService.fetchWordData(candDown.word).catch(() => {});
+                } else {
+                    if (this.isInfiniteMode && this.currentIndex >= this.questionQueue.length) {
+                        // Nạp thêm vòng mới nếu hết danh sách ở chế độ vô tận
+                        const more = this.shuffleArray(this.practiceLevel === "ALL" ? this.allWords : this.wordsByLevel[this.practiceLevel]);
+                        this.questionQueue = this.questionQueue.concat(more);
+                    }
+                    this.currentWordObj = this.questionQueue[this.currentIndex];
+                    this.prefetchUpcomingWords(this.currentIndex + 1, 5);
+                }
+
+                // Lấy dữ liệu từ điển (thường đã có sẵn trong cache)
+                this.currentWordData = await DictionaryService.fetchWordData(this.currentWordObj.word);
+
+                // Cập nhật UI thanh tiến độ
+                document.getElementById("questionCounter").textContent = this.isInfiniteMode
+                    ? `Câu ${this.currentIndex + 1} (Vô tận)`
+                    : `Câu ${this.currentIndex + 1}/${this.targetTotalQuestions}`;
+                document.getElementById("streakCounter").textContent = this.currentStreak;
+
+                const pct = this.isInfiniteMode
+                    ? Math.min(95, ((this.currentIndex % 20) / 20) * 100 + 5)
+                    : Math.max(4, (this.currentIndex / this.targetTotalQuestions) * 100);
+                document.getElementById("progressBar").style.width = `${pct}%`;
+
+                // Nhãn bậc CEFR
+                const badge = document.getElementById("wordLevelBadge");
+                badge.textContent = `Oxford ${this.currentWordObj.level}`;
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold tracking-wide border " + this.getLevelBadgeStyle(this.currentWordObj.level);
+
+                // Từ tiếng Anh, từ loại, phiên âm IPA
+                document.getElementById("targetWord").textContent = this.currentWordObj.word;
+                document.getElementById("wordPos").textContent = this.currentWordData.pos || "word";
+                document.getElementById("wordPhonetic").textContent = this.currentWordData.phonetic || "";
+
+                // Gợi ý định nghĩa Anh & Ví dụ
+                document.getElementById("exampleHintBox").classList.add("hidden");
+                document.getElementById("toggleHintText").textContent = "Gợi ý ví dụ & ngữ cảnh (Alt + H)";
+                document.getElementById("wordEnDefText").innerHTML = this.currentWordData.enDefinition
+                    ? `<span class="font-semibold text-slate-700">Định nghĩa Anh-Anh:</span> ${this.escapeHtml(this.currentWordData.enDefinition)}`
+                    : `<span class="font-semibold text-slate-700">Cấp độ từ vựng:</span> Thuộc nhóm từ chuẩn ${this.currentWordObj.level} của Oxford.`;
+                document.getElementById("wordExampleText").textContent = this.currentWordData.example
+                    ? `"${this.currentWordData.example}"`
+                    : `(Chưa có câu ví dụ cho từ "${this.currentWordObj.word}")`;
+
+                // Reset ô nhập & hộp phản hồi
+                const input = document.getElementById("answerInput");
+                input.value = "";
+                input.disabled = false;
+                input.className = "w-full px-5 py-4 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none text-base sm:text-lg font-medium text-slate-900 placeholder:text-slate-400 transition";
+
+                document.getElementById("checkingIndicator").classList.add("hidden");
+                document.getElementById("feedbackBox").classList.add("hidden");
+                document.getElementById("actionButtonsDefault").classList.remove("hidden");
+                document.getElementById("actionButtonsNext").classList.add("hidden");
+
+                setTimeout(() => input.focus(), 40);
+            },
+
+            toggleExampleHint() {
+                const box = document.getElementById("exampleHintBox");
+                const label = document.getElementById("toggleHintText");
+                if (box.classList.contains("hidden")) {
+                    box.classList.remove("hidden");
+                    label.textContent = "Ẩn gợi ý ví dụ";
+                } else {
+                    box.classList.add("hidden");
+                    label.textContent = "Gợi ý ví dụ & ngữ cảnh (Alt + H)";
+                }
+            },
+
+            setVoiceAccent(accent) {
+                this.voiceAccent = accent;
+                const btnUS = document.getElementById("accentUS");
+                const btnUK = document.getElementById("accentUK");
+                if (accent === "en-US") {
+                    btnUS.className = "px-2 py-1 rounded-md bg-white text-slate-800 shadow-sm transition";
+                    btnUK.className = "px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition";
+                } else {
+                    btnUK.className = "px-2 py-1 rounded-md bg-white text-slate-800 shadow-sm transition";
+                    btnUS.className = "px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition";
+                }
+                this.speakCurrentWord();
+            },
+
+            // Phát âm từ vựng (Ưu tiên audio bản xứ từ Dictionary API nếu chọn US, fallback SpeechSynthesis)
+            speakWord(wordText, audioUrl = "") {
+                if (audioUrl && this.voiceAccent === "en-US" && audioUrl.includes("-us")) {
+                    const audio = new Audio(audioUrl);
+                    audio.play().catch(() => this.speakWithSynthesis(wordText));
+                    return;
+                }
+                this.speakWithSynthesis(wordText);
+            },
+
+            speakWithSynthesis(wordText) {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(wordText);
+                utterance.lang = this.voiceAccent;
+                utterance.rate = 0.92;
+                window.speechSynthesis.speak(utterance);
+            },
+
+            speakCurrentWord() {
+                if (!this.currentWordObj) return;
+                this.speakWord(this.currentWordObj.word, this.currentWordData?.audioUrl || "");
+            },
+
+            // Kiểm tra đáp án người dùng nhập
+            async submitAnswer() {
+                if (this.isAnswered || this.isGrading) return;
+                const input = document.getElementById("answerInput");
+                const userAnswer = input.value.trim();
+
+                if (!userAnswer) {
+                    input.focus();
+                    this.showToast("Hãy nhập nghĩa tiếng Việt hoặc bấm 'Bỏ qua'.");
+                    return;
+                }
+
+                this.isGrading = true;
+                input.disabled = true;
+                document.getElementById("checkingIndicator").classList.remove("hidden");
+
+                const evalResult = await VietnameseGrader.grade(
+                    userAnswer,
+                    this.currentWordObj.word,
+                    this.currentWordData.meanings
+                );
+
+                document.getElementById("checkingIndicator").classList.add("hidden");
+                this.isGrading = false;
+                this.finalizeQuestionResult(userAnswer, evalResult);
+            },
+
+            skipQuestion() {
+                if (this.isAnswered || this.isGrading) return;
+                this.finalizeQuestionResult("(Bỏ qua)", { status: "wrong", note: "Đã bỏ qua" });
+            },
+
+            // Xử lý phản hồi & điều chỉnh độ khó Adaptive sau khi chấm điểm
+            finalizeQuestionResult(userAnswer, evalResult) {
+                this.isAnswered = true;
+                const isCorrect = evalResult.status !== "wrong";
+
+                if (isCorrect) {
+                    this.currentStreak++;
+                    if (this.currentStreak > this.maxStreak) this.maxStreak = this.currentStreak;
+                } else {
+                    this.currentStreak = 0;
+                }
+                document.getElementById("streakCounter").textContent = this.currentStreak;
+
+                // Điều chỉnh cấp độ tiếp theo nếu đang ở chế độ Adaptive CEFR Test
+                if (this.quizMode === "adaptive" && this._nextAdaptiveCandidates) {
+                    const levels = ["A1", "A2", "B1", "B2", "C1"];
+                    const idx = levels.indexOf(this.currentAdaptiveLevel);
+                    if (isCorrect) {
+                        const nextIdx = Math.min(4, idx + 1);
+                        this.currentAdaptiveLevel = levels[nextIdx];
+                        this.questionQueue[this.currentIndex + 1] = idx < 4
+                            ? this._nextAdaptiveCandidates.up
+                            : this._nextAdaptiveCandidates.same;
+                    } else {
+                        const nextIdx = Math.max(0, idx - 1);
+                        this.currentAdaptiveLevel = levels[nextIdx];
+                        this.questionQueue[this.currentIndex + 1] = idx > 0
+                            ? this._nextAdaptiveCandidates.down
+                            : this._nextAdaptiveCandidates.same;
+                    }
+                }
+
+                // Lưu kết quả phiên & cập nhật LocalStorage
+                this.results.push({
+                    wordObj: this.currentWordObj,
+                    wordData: this.currentWordData,
+                    userAnswer,
+                    evalResult
+                });
+                this.updateWordMasteryStorage(this.currentWordObj.word, isCorrect);
+
+                // Cập nhật UI Feedback Box
+                const input = document.getElementById("answerInput");
+                input.disabled = true;
+                const feedbackBox = document.getElementById("feedbackBox");
+                const feedbackIcon = document.getElementById("feedbackIcon");
+                const feedbackTitle = document.getElementById("feedbackTitle");
+                const feedbackMatchTag = document.getElementById("feedbackMatchTag");
+
+                feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-amber-50", "border-amber-200", "bg-rose-50", "border-rose-200");
+
+                if (evalResult.status === "exact") {
+                    input.classList.add("border-emerald-500", "bg-emerald-50/30");
+                    feedbackBox.classList.add("bg-emerald-50", "border-emerald-200");
+                    feedbackIcon.className = "w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 mt-0.5";
+                    feedbackIcon.innerHTML = '<i class="bi bi-check-lg"></i>';
+                    feedbackTitle.className = "font-heading font-bold text-base text-emerald-800";
+                    feedbackTitle.textContent = "Chính xác!";
+                    feedbackMatchTag.className = "text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700";
+                    feedbackMatchTag.textContent = evalResult.note;
+                } else if (evalResult.status === "fuzzy") {
+                    input.classList.add("border-amber-500", "bg-amber-50/30");
+                    feedbackBox.classList.add("bg-amber-50", "border-amber-200");
+                    feedbackIcon.className = "w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 mt-0.5";
+                    feedbackIcon.innerHTML = '<i class="bi bi-check2"></i>';
+                    feedbackTitle.className = "font-heading font-bold text-base text-amber-800";
+                    feedbackTitle.textContent = "Chấp nhận!";
+                    feedbackMatchTag.className = "text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800";
+                    feedbackMatchTag.textContent = evalResult.note;
+                } else {
+                    input.classList.add("border-rose-400", "bg-rose-50/30");
+                    feedbackBox.classList.add("bg-rose-50", "border-rose-200");
+                    feedbackIcon.className = "w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 mt-0.5";
+                    feedbackIcon.innerHTML = '<i class="bi bi-x-lg"></i>';
+                    feedbackTitle.className = "font-heading font-bold text-base text-rose-800";
+                    feedbackTitle.textContent = "Chưa đúng!";
+                    feedbackMatchTag.className = "text-xs font-semibold px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700";
+                    feedbackMatchTag.textContent = evalResult.note;
+                }
+
+                // Hiển thị nghĩa chính và danh sách nghĩa đồng nghĩa phân theo từ loại
+                document.getElementById("feedbackPrimaryMeaning").textContent = this.currentWordData.primaryMeaning;
+                const allMeaningsDiv = document.getElementById("feedbackAllMeanings");
+                if (this.currentWordData.groupedMeanings && this.currentWordData.groupedMeanings.length > 0) {
+                    allMeaningsDiv.classList.remove("hidden");
+                    allMeaningsDiv.innerHTML = this.currentWordData.groupedMeanings.map(g => `
+                        <div><span class="font-semibold italic text-slate-700">${this.escapeHtml(g.pos)}:</span> <span>${this.escapeHtml(g.terms.join(", "))}</span></div>
+                    `).join("");
+                } else {
+                    allMeaningsDiv.classList.add("hidden");
+                }
+
+                const exEl = document.getElementById("feedbackExample");
+                if (this.currentWordData.example) {
+                    exEl.classList.remove("hidden");
+                    exEl.textContent = `Ví dụ: "${this.currentWordData.example}"`;
+                } else {
+                    exEl.classList.add("hidden");
+                }
+
+                // Đọc phát âm tự động để củng cố trí nhớ
+                this.speakCurrentWord();
+
+                document.getElementById("actionButtonsDefault").classList.add("hidden");
+                document.getElementById("actionButtonsNext").classList.remove("hidden");
+
+                const isLast = !this.isInfiniteMode && (this.currentIndex >= this.targetTotalQuestions - 1);
+                document.getElementById("nextBtnLabel").textContent = isLast
+                    ? "Xem báo cáo đánh giá (Enter)"
+                    : "Câu tiếp theo (Enter)";
+            },
+
+            updateWordMasteryStorage(word, isCorrect) {
+                const prog = this.getProgress();
+                const lower = word.toLowerCase();
+                if (isCorrect) {
+                    if (!prog.masteredWords.some(w => w.toLowerCase() === lower)) {
+                        prog.masteredWords.push(word);
+                    }
+                    prog.wrongWords = prog.wrongWords.filter(w => w.toLowerCase() !== lower);
+                } else {
+                    if (!prog.wrongWords.some(w => w.toLowerCase() === lower)) {
+                        prog.wrongWords.push(word);
+                    }
+                }
+                this.saveProgress(prog);
+            },
+
+            async nextQuestion() {
+                if (!this.isInfiniteMode && this.currentIndex >= this.targetTotalQuestions - 1) {
+                    document.getElementById("progressBar").style.width = "100%";
+                    this.showResultReport();
+                    return;
+                }
+                this.currentIndex++;
+                await this.renderCurrentQuestion();
+            },
+
+            finishQuizEarly() {
+                if (this.results.length === 0) {
+                    this.showQuizSubScreen("homeScreen");
+                    return;
+                }
+                this.showResultReport();
+            },
+
+            // ==================== BÁO CÁO KẾT QUẢ CUỐI BÀI ====================
+            showResultReport() {
+                this.showQuizSubScreen("resultScreen");
+
+                const total = this.results.length;
+                const correctItems = this.results.filter(r => r.evalResult.status !== "wrong");
+                const wrongItems = this.results.filter(r => r.evalResult.status === "wrong");
+                const accuracy = Math.round((correctItems.length / total) * 100);
+
+                // Thời gian làm bài
+                const elapsedSec = Math.max(1, Math.round((Date.now() - this.quizStartTime) / 1000));
+                const mins = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+                const secs = String(elapsedSec % 60).padStart(2, "0");
+
+                document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+                document.getElementById("resCorrectCount").textContent = `${correctItems.length}/${total}`;
+                document.getElementById("resTimeTaken").textContent = `${mins}:${secs}`;
+
+                // Tính toán trình độ CEFR ước tính dựa trên trọng số bậc từ vựng (A1=1 .. C1=5)
+                const weightMap = { "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5 };
+                let weightedEarned = 0;
+                let weightedTotal = 0;
+
+                const levels = ["A1", "A2", "B1", "B2", "C1"];
+                const breakdownContainer = document.getElementById("levelBreakdownBars");
+                breakdownContainer.innerHTML = "";
+
+                levels.forEach(lvl => {
+                    const inLvl = this.results.filter(r => r.wordObj.level === lvl);
+                    if (inLvl.length === 0) return;
+
+                    const okCount = inLvl.filter(r => r.evalResult.status !== "wrong").length;
+                    const pct = Math.round((okCount / inLvl.length) * 100);
+
+                    weightedEarned += okCount * weightMap[lvl];
+                    weightedTotal += inLvl.length * weightMap[lvl];
+
+                    const barColor = pct >= 75 ? "bg-emerald-500" : (pct >= 50 ? "bg-brand-500" : "bg-amber-500");
+                    breakdownContainer.innerHTML += `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs sm:text-sm">
+                                <span class="font-bold text-slate-700">Cấp độ Oxford ${lvl}</span>
+                                <span class="font-semibold text-slate-600">${okCount}/${inLvl.length} từ (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Xác định bậc CEFR ước tính
+                let estLevel = "A1";
+                if (this.quizMode === "adaptive") {
+                    // Trong Adaptive Test, bậc cuối cùng đạt được kết hợp điểm trọng số quyết định trình độ
+                    const avgRank = weightedTotal > 0 ? (weightedEarned / weightedTotal) * 5 : 1;
+                    if (avgRank >= 4.0 && this.currentAdaptiveLevel === "C1") estLevel = "C1";
+                    else if (avgRank >= 3.1 || this.currentAdaptiveLevel === "B2" || this.currentAdaptiveLevel === "C1") estLevel = "B2";
+                    else if (avgRank >= 2.1 || this.currentAdaptiveLevel === "B1") estLevel = "B1";
+                    else if (avgRank >= 1.2 || this.currentAdaptiveLevel === "A2") estLevel = "A2";
+                    else estLevel = "A1";
+
+                    // Lưu kỷ lục trình độ cao nhất
+                    const prog = this.getProgress();
+                    if (!prog.bestLevel || weightMap[estLevel] > weightMap[prog.bestLevel]) {
+                        prog.bestLevel = estLevel;
+                        this.saveProgress(prog);
+                    }
+                } else {
+                    if (accuracy >= 85) estLevel = this.practiceLevel !== "ALL" ? this.practiceLevel : "C1";
+                    else if (accuracy >= 70) estLevel = "B2";
+                    else if (accuracy >= 50) estLevel = "B1";
+                    else if (accuracy >= 30) estLevel = "A2";
+                    else estLevel = "A1";
+                }
+
+                const profile = CEFR_PROFILES[estLevel];
+                document.getElementById("resultSubtitle").textContent = this.quizMode === "adaptive"
+                    ? "Trình độ từ vựng Oxford CEFR ước tính của bạn:"
+                    : "Đánh giá năng lực qua phiên luyện tập:";
+                document.getElementById("evaluatedLevelTitle").textContent = profile.title;
+                document.getElementById("evaluatedLevelDesc").textContent = profile.desc;
+                document.getElementById("resEstVocab").textContent = profile.vocabRange;
+
+                // Nút ôn tập lại các từ làm sai
+                const reviewBtn = document.getElementById("btnReviewMistakes");
+                if (wrongItems.length > 0) {
+                    reviewBtn.classList.remove("hidden");
+                    document.getElementById("btnReviewMistakesText").textContent = `Ôn lại ngay ${wrongItems.length} từ làm sai`;
+                } else {
+                    reviewBtn.classList.add("hidden");
+                }
+
+                // Render bảng tổng hợp chi tiết
+                const tbody = document.getElementById("resultTableBody");
+                tbody.innerHTML = this.results.map(item => {
+                    const isOk = item.evalResult.status !== "wrong";
+                    const statusBadge = item.evalResult.status === "exact"
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700"><i class="bi bi-check-circle-fill"></i> Đúng</span>`
+                        : (item.evalResult.status === "fuzzy"
+                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700"><i class="bi bi-check-circle"></i> Gần đúng</span>`
+                            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700"><i class="bi bi-x-circle-fill"></i> Sai</span>`);
+
+                    return `
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="py-3.5 px-4">
+                                <div class="flex items-center gap-2.5">
+                                    <button onclick="app.speakWord('${item.wordObj.word}', '${item.wordData.audioUrl || ""}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-600 flex items-center justify-center transition shrink-0">
+                                        <i class="bi bi-volume-up-fill text-xs"></i>
+                                    </button>
+                                    <div>
+                                        <p class="font-bold text-slate-900">${item.wordObj.word}</p>
+                                        <p class="text-xs text-slate-400 font-mono">${item.wordData.pos || ""} ${item.wordData.phonetic || ""}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-3 text-center">
+                                <span class="px-2 py-0.5 rounded text-xs font-bold border ${this.getLevelBadgeStyle(item.wordObj.level)}">${item.wordObj.level}</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-700 ${!isOk ? 'line-through text-rose-500/80' : 'font-medium'}">
+                                ${this.escapeHtml(item.userAnswer)}
+                            </td>
+                            <td class="py-3.5 px-4 font-medium text-slate-800">
+                                ${this.escapeHtml(item.wordData.primaryMeaning)}
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                ${statusBadge}
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            },
+
+            showQuizSubScreen(screenId) {
+                ["homeScreen", "loadingScreen", "quizScreen", "resultScreen"].forEach(id => {
+                    document.getElementById(id).classList.add("hidden");
+                });
+                document.getElementById(screenId).classList.remove("hidden");
+                if (screenId === "homeScreen") this.updateAllStatsUI();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            },
+
+            goHome() {
+                this.showQuizSubScreen("homeScreen");
+            },
+
+            confirmQuitQuiz() {
+                this.openConfirmModal(
+                    "Dừng bài kiểm tra?",
+                    "Tiến trình bài làm hiện tại sẽ kết thúc.",
+                    () => {
+                        this.closeConfirmModal();
+                        this.showQuizSubScreen("homeScreen");
+                    }
+                );
+            },
+
+            // ==================== TAB 2: TỪ ĐIỂN OXFORD EXPLORER ====================
+            handleDictFilterChange() {
+                const query = document.getElementById("dictSearchInput").value.toLowerCase().trim();
+                const statusFilter = document.getElementById("dictStatusFilter").value;
+                const prog = this.getProgress();
+                const masteredSet = new Set(prog.masteredWords.map(w => w.toLowerCase()));
+                const wrongSet = new Set(prog.wrongWords.map(w => w.toLowerCase()));
+
+                this.filteredDictWords = this.allWords.filter(item => {
+                    if (this.dictLevelFilter !== "ALL" && item.level !== this.dictLevelFilter) return false;
+
+                    const lower = item.word.toLowerCase();
+                    if (statusFilter === "MASTERED" && !masteredSet.has(lower)) return false;
+                    if (statusFilter === "WRONG" && !wrongSet.has(lower)) return false;
+                    if (statusFilter === "UNLEARNED" && (masteredSet.has(lower) || wrongSet.has(lower))) return false;
+
+                    if (query) {
+                        if (lower.includes(query)) return true;
+                        const cached = DictionaryService.getCached(lower);
+                        if (cached && cached.meanings.some(m => m.includes(query))) return true;
+                        return false;
+                    }
+                    return true;
+                });
+
+                this.dictPage = 1;
+                document.getElementById("dictTotalFilteredBadge").textContent = `Hiển thị: ${this.filteredDictWords.length.toLocaleString("vi-VN")} từ`;
+                this.renderDictGrid();
+            },
+
+            renderDictGrid() {
+                const container = document.getElementById("dictGridContainer");
+                const totalPages = Math.max(1, Math.ceil(this.filteredDictWords.length / this.dictPageSize));
+                if (this.dictPage > totalPages) this.dictPage = totalPages;
+
+                const start = (this.dictPage - 1) * this.dictPageSize;
+                const pageItems = this.filteredDictWords.slice(start, start + this.dictPageSize);
+
+                document.getElementById("dictPageInfo").textContent = `Trang ${this.dictPage} / ${totalPages}`;
+                document.getElementById("btnDictPrev").disabled = this.dictPage <= 1;
+                document.getElementById("btnDictNext").disabled = this.dictPage >= totalPages;
+
+                if (pageItems.length === 0) {
+                    container.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500 bg-white rounded-3xl border border-slate-200">Không tìm thấy từ vựng phù hợp với bộ lọc hiện tại.</div>`;
+                    return;
+                }
+
+                const prog = this.getProgress();
+                const masteredSet = new Set(prog.masteredWords.map(w => w.toLowerCase()));
+                const wrongSet = new Set(prog.wrongWords.map(w => w.toLowerCase()));
+
+                container.innerHTML = pageItems.map(item => {
+                    const lower = item.word.toLowerCase();
+                    const cached = DictionaryService.getCached(lower);
+                    let statusDot = "";
+                    if (masteredSet.has(lower)) {
+                        statusDot = `<span class="w-2 h-2 rounded-full bg-emerald-500" title="Đã thuộc"></span>`;
+                    } else if (wrongSet.has(lower)) {
+                        statusDot = `<span class="w-2 h-2 rounded-full bg-rose-500" title="Cần ôn lại"></span>`;
+                    }
+
+                    return `
+                        <div onclick="app.openWordDetailModal('${item.word}', '${item.level}')" class="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-brand-300 hover:shadow-sm transition cursor-pointer flex items-center justify-between gap-3 group">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    ${statusDot}
+                                    <span class="font-heading font-bold text-base text-slate-900 group-hover:text-brand-600 transition truncate">${item.word}</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${this.getLevelBadgeStyle(item.level)}">${item.level}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 truncate mt-1">
+                                    ${cached ? this.escapeHtml(cached.primaryMeaning) : '<span class="text-slate-400 italic">Nhấn để tra nghĩa & IPA...</span>'}
+                                </p>
+                            </div>
+                            <button type="button" onclick="event.stopPropagation(); app.speakWord('${item.word}')" class="w-8 h-8 rounded-xl bg-slate-50 group-hover:bg-brand-50 text-slate-500 group-hover:text-brand-600 flex items-center justify-center shrink-0 transition">
+                                <i class="bi bi-volume-up-fill text-sm"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join("");
+            },
+
+            changeDictPage(delta) {
+                this.dictPage += delta;
+                this.renderDictGrid();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            },
+
+            // Mở Modal chi tiết 1 từ vựng và tải dữ liệu từ API trực tuyến
+            async openWordDetailModal(word, level) {
+                const modal = document.getElementById("wordDetailModal");
+                modal.classList.remove("hidden");
+
+                document.getElementById("modalDetailWord").textContent = word;
+                const lvlBadge = document.getElementById("modalDetailLevel");
+                lvlBadge.textContent = `Oxford ${level}`;
+                lvlBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold border " + this.getLevelBadgeStyle(level);
+
+                const prog = this.getProgress();
+                const lower = word.toLowerCase();
+                const statusEl = document.getElementById("modalDetailStatus");
+                if (prog.masteredWords.some(w => w.toLowerCase() === lower)) {
+                    statusEl.textContent = "Đã thuộc";
+                    statusEl.className = "text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700";
+                } else if (prog.wrongWords.some(w => w.toLowerCase() === lower)) {
+                    statusEl.textContent = "Hay làm sai";
+                    statusEl.className = "text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700";
+                } else {
+                    statusEl.textContent = "Chưa học";
+                    statusEl.className = "text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600";
+                }
+
+                document.getElementById("modalDetailPos").textContent = "";
+                document.getElementById("modalDetailPhonetic").textContent = "Đang tải phiên âm IPA...";
+                document.getElementById("modalDetailBody").innerHTML = `
+                    <div class="py-8 text-center text-xs text-slate-500">
+                        <i class="bi bi-arrow-repeat animate-spin text-lg text-brand-600 block mb-1"></i>
+                        Đang tra cứu nghĩa từ điển Oxford trực tuyến...
+                    </div>
+                `;
+
+                document.getElementById("modalDetailPracticeBtn").onclick = () => this.practiceSingleWord(word);
+
+                const data = await DictionaryService.fetchWordData(word);
+                document.getElementById("modalDetailPos").textContent = data.pos || "";
+                document.getElementById("modalDetailPhonetic").textContent = data.phonetic || "/.../";
+                document.getElementById("modalDetailSpeakBtn").onclick = () => this.speakWord(word, data.audioUrl);
+
+                let html = `
+                    <div class="p-3.5 rounded-2xl bg-brand-50/60 border border-brand-100">
+                        <p class="text-xs font-semibold text-brand-700 uppercase tracking-wider">Nghĩa tiếng Việt chính</p>
+                        <p class="font-heading font-bold text-lg text-slate-900 mt-0.5">${this.escapeHtml(data.primaryMeaning)}</p>
+                    </div>
+                `;
+
+                if (data.groupedMeanings && data.groupedMeanings.length > 0) {
+                    html += `
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-slate-700">Các nghĩa đồng nghĩa theo từ loại:</p>
+                            <div class="space-y-1.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70 text-xs text-slate-700">
+                                ${data.groupedMeanings.map(g => `
+                                    <div><span class="font-bold italic text-brand-600">${this.escapeHtml(g.pos)}:</span> ${this.escapeHtml(g.terms.join(", "))}</div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (data.enDefinition) {
+                    html += `
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <p class="font-bold text-slate-700">Định nghĩa Anh - Anh:</p>
+                            <p class="leading-relaxed">${this.escapeHtml(data.enDefinition)}</p>
+                        </div>
+                    `;
+                }
+
+                if (data.example) {
+                    html += `
+                        <div class="text-xs text-slate-600 space-y-1">
+                            <p class="font-bold text-slate-700">Câu ví dụ thực tế:</p>
+                            <p class="italic text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-100">"${this.escapeHtml(data.example)}"</p>
+                        </div>
+                    `;
+                }
+
+                document.getElementById("modalDetailBody").innerHTML = html;
+                // Cập nhật lại card ngoài danh sách nếu đang ở Tab Từ điển
+                if (!document.getElementById("tabContent-dictionary").classList.contains("hidden")) {
+                    this.renderDictGrid();
+                }
+            },
+
+            closeWordDetailModal() {
+                document.getElementById("wordDetailModal").classList.add("hidden");
+            },
+
+            // ==================== TAB 3: THỐNG KÊ & TIẾN ĐỘ ====================
+            renderStatsTab() {
+                const prog = this.getProgress();
+                const masteredSet = new Set(prog.masteredWords.map(w => w.toLowerCase()));
+                const container = document.getElementById("statsMasteryBars");
+                container.innerHTML = "";
+
+                ["A1", "A2", "B1", "B2", "C1"].forEach(lvl => {
+                    const totalInLevel = this.wordsByLevel[lvl].length;
+                    const masteredInLevel = this.wordsByLevel[lvl].filter(item => masteredSet.has(item.word.toLowerCase())).length;
+                    const pct = totalInLevel > 0 ? Math.round((masteredInLevel / totalInLevel) * 100) : 0;
+
+                    container.innerHTML += `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs sm:text-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded text-xs font-bold border ${this.getLevelBadgeStyle(lvl)}">${lvl}</span>
+                                    <span class="font-semibold text-slate-800">${CEFR_PROFILES[lvl].title.split(" - ")[1]}</span>
+                                </div>
+                                <span class="font-bold text-slate-700">${masteredInLevel} / ${totalInLevel} từ (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-tealsoft-500 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Danh sách từ hay làm sai
+                document.getElementById("statsWrongTotal").textContent = prog.wrongWords.length;
+                const wrongContainer = document.getElementById("statsWrongWordsList");
+                const reviewBtn = document.getElementById("btnStatsReviewWrong");
+
+                if (prog.wrongWords.length === 0) {
+                    reviewBtn.classList.add("hidden");
+                    wrongContainer.innerHTML = `<p class="text-xs text-slate-500 italic">Tuyệt vời! Bạn chưa có từ vựng nào nằm trong danh sách hay làm sai.</p>`;
+                } else {
+                    reviewBtn.classList.remove("hidden");
+                    wrongContainer.innerHTML = prog.wrongWords.map(w => {
+                        const found = this.allWords.find(item => item.word.toLowerCase() === w.toLowerCase());
+                        const lvl = found ? found.level : "B1";
+                        return `
+                            <button onclick="app.openWordDetailModal('${w}', '${lvl}')" class="px-3 py-1.5 rounded-xl bg-rose-50/70 hover:bg-rose-100 border border-rose-200/80 text-xs font-semibold text-rose-800 transition flex items-center gap-1.5">
+                                <span>${w}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 rounded bg-white text-rose-600 font-bold">${lvl}</span>
+                            </button>
+                        `;
+                    }).join("");
+                }
+            },
+
+            exportProgressData() {
+                const prog = this.getProgress();
+                const blob = new Blob([JSON.stringify(prog, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `oxford_vocab_progress_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                this.showToast("Đã xuất tệp dữ liệu tiến độ học tập!");
+            },
+
+            confirmResetStats() {
+                this.openConfirmModal(
+                    "Đặt lại toàn bộ tiến độ?",
+                    "Tất cả lịch sử từ đã thuộc, từ hay sai và kỷ lục trình độ CEFR sẽ bị xóa sạch.",
+                    () => {
+                        this.saveProgress({ bestLevel: null, masteredWords: [], wrongWords: [] });
+                        this.closeConfirmModal();
+                        this.updateAllStatsUI();
+                        this.renderStatsTab();
+                        this.showToast("Đã đặt lại toàn bộ tiến độ học tập.");
+                    }
+                );
+            },
+
+            // Helper Modal xác nhận & Toast
+            openConfirmModal(title, message, onConfirm) {
+                document.getElementById("confirmModalTitle").textContent = title;
+                document.getElementById("confirmModalMessage").textContent = message;
+                document.getElementById("confirmModalActionBtn").onclick = onConfirm;
+                document.getElementById("confirmModal").classList.remove("hidden");
+            },
+
+            closeConfirmModal() {
+                document.getElementById("confirmModal").classList.add("hidden");
+            },
+
+            getLevelBadgeStyle(level) {
+                const map = {
+                    "A1": "bg-emerald-50 text-emerald-700 border-emerald-200",
+                    "A2": "bg-teal-50 text-teal-700 border-teal-200",
+                    "B1": "bg-sky-50 text-sky-700 border-sky-200",
+                    "B2": "bg-indigo-50 text-indigo-700 border-indigo-200",
+                    "C1": "bg-purple-50 text-purple-700 border-purple-200"
+                };
+                return map[level] || "bg-slate-50 text-slate-700 border-slate-200";
+            },
+
+            showToast(msg) {
+                const toast = document.getElementById("toastNotification");
+                document.getElementById("toastMessage").textContent = msg;
+                toast.classList.remove("hidden");
+                clearTimeout(this._toastTimer);
+                this._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+            },
+
+            escapeHtml(str) {
+                if (!str) return "";
+                const div = document.createElement("div");
+                div.textContent = str;
+                return div.innerHTML;
+            }
+        };
+
+        window.addEventListener("DOMContentLoaded", () => app.init());
+    </script>
+</body>
+</html>
